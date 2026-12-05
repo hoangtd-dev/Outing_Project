@@ -1,0 +1,8 @@
+**/target
+**/build
+.gradle
+**/.gradle
+.env
+.idea
+.vscode
+**/*.iml

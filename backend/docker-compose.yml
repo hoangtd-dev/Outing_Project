@@ -1,0 +1,251 @@
+# Local/dev full stack. Secrets come from backend/.env (copy .env.example). Never commit .env.
+name: outingco
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      IDENTITY_DB_PASSWORD: ${IDENTITY_DB_PASSWORD}
+      CLIENT_DB_PASSWORD: ${CLIENT_DB_PASSWORD}
+      VENUE_DB_PASSWORD: ${VENUE_DB_PASSWORD}
+      OUTING_DB_PASSWORD: ${OUTING_DB_PASSWORD}
+      TRANSPORT_DB_PASSWORD: ${TRANSPORT_DB_PASSWORD}
+      NOTIFICATION_DB_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:3306:3306"  # host-local only
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+    restart: unless-stopped
+
+  kafka:
+    image: apache/kafka:3.8.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    ports:
+      - "127.0.0.1:29092:29092"  # host-local only
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+    restart: unless-stopped
+
+  identity-service:
+    build:
+      context: .
+      dockerfile: services/identity-service/Dockerfile
+    image: outingco/identity-service:latest
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      DB_URL: jdbc:mysql://mysql:3306/identity_service_db
+      DB_USERNAME: identity_svc
+      DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?set IDENTITY_DB_PASSWORD in .env}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      # Access-token signing keys (kid:base64-PKCS8[,..]); public parts are served at /.well-known/jwks.json
+      JWT_SIGNING_KEYS: ${JWT_SIGNING_KEYS:?set JWT_SIGNING_KEYS in .env}
+      JWT_ACTIVE_KEY_ID: ${JWT_ACTIVE_KEY_ID:-}
+      ACCESS_TOKEN_TTL: ${ACCESS_TOKEN_TTL:-PT10M}
+      JWT_MAX_TOKEN_LIFETIME: ${JWT_MAX_TOKEN_LIFETIME:-PT10M}
+      # Required on the first start only (A-211); the service refuses to start without them on an empty database.
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      SESSION_DURATION: ${SESSION_DURATION:-PT8H}
+      MICROSOFT_TENANT_ID: ${MICROSOFT_TENANT_ID:-}
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+    ports:
+      - "8081:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    restart: unless-stopped
+
+  client-service:
+    build:
+      context: .
+      dockerfile: services/client-service/Dockerfile
+    image: outingco/client-service:latest
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      DB_URL: jdbc:mysql://mysql:3306/client_service_db
+      DB_USERNAME: client_svc
+      DB_PASSWORD: ${CLIENT_DB_PASSWORD:?set CLIENT_DB_PASSWORD in .env}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      # Tokens verified locally: keys from identity's JWKS (never called per request), revocations from Kafka.
+      # If Kafka is late/down, revoked tokens stay usable at most until exp (<= JWT_MAX_TOKEN_LIFETIME = X).
+      IDENTITY_JWKS_URI: http://identity-service:8080/.well-known/jwks.json
+      JWT_FALLBACK_PUBLIC_KEYS: ${JWT_FALLBACK_PUBLIC_KEYS:-}
+      JWT_MAX_TOKEN_LIFETIME: ${JWT_MAX_TOKEN_LIFETIME:-PT10M}
+    ports:
+      - "8082:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    restart: unless-stopped
+
+  venue-service:
+    build:
+      context: .
+      dockerfile: services/venue-service/Dockerfile
+    image: outingco/venue-service:latest
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      DB_URL: jdbc:mysql://mysql:3306/venue_service_db
+      DB_USERNAME: venue_svc
+      DB_PASSWORD: ${VENUE_DB_PASSWORD:?set VENUE_DB_PASSWORD in .env}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      # Tokens verified locally: keys from identity's JWKS (never called per request), revocations from Kafka.
+      # If Kafka is late/down, revoked tokens stay usable at most until exp (<= JWT_MAX_TOKEN_LIFETIME = X).
+      IDENTITY_JWKS_URI: http://identity-service:8080/.well-known/jwks.json
+      JWT_FALLBACK_PUBLIC_KEYS: ${JWT_FALLBACK_PUBLIC_KEYS:-}
+      JWT_MAX_TOKEN_LIFETIME: ${JWT_MAX_TOKEN_LIFETIME:-PT10M}
+    ports:
+      - "8083:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    restart: unless-stopped
+
+  outing-service:
+    build:
+      context: .
+      dockerfile: services/outing-service/Dockerfile
+    image: outingco/outing-service:latest
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      DB_URL: jdbc:mysql://mysql:3306/outing_service_db
+      DB_USERNAME: outing_svc
+      DB_PASSWORD: ${OUTING_DB_PASSWORD:?set OUTING_DB_PASSWORD in .env}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      # Tokens verified locally: keys from identity's JWKS (never called per request), revocations from Kafka.
+      # If Kafka is late/down, revoked tokens stay usable at most until exp (<= JWT_MAX_TOKEN_LIFETIME = X).
+      IDENTITY_JWKS_URI: http://identity-service:8080/.well-known/jwks.json
+      JWT_FALLBACK_PUBLIC_KEYS: ${JWT_FALLBACK_PUBLIC_KEYS:-}
+      JWT_MAX_TOKEN_LIFETIME: ${JWT_MAX_TOKEN_LIFETIME:-PT10M}
+    ports:
+      - "8084:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    restart: unless-stopped
+
+  transport-service:
+    build:
+      context: .
+      dockerfile: services/transport-service/Dockerfile
+    image: outingco/transport-service:latest
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      DB_URL: jdbc:mysql://mysql:3306/transport_service_db
+      DB_USERNAME: transport_svc
+      DB_PASSWORD: ${TRANSPORT_DB_PASSWORD:?set TRANSPORT_DB_PASSWORD in .env}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      # Tokens verified locally: keys from identity's JWKS (never called per request), revocations from Kafka.
+      # If Kafka is late/down, revoked tokens stay usable at most until exp (<= JWT_MAX_TOKEN_LIFETIME = X).
+      IDENTITY_JWKS_URI: http://identity-service:8080/.well-known/jwks.json
+      JWT_FALLBACK_PUBLIC_KEYS: ${JWT_FALLBACK_PUBLIC_KEYS:-}
+      JWT_MAX_TOKEN_LIFETIME: ${JWT_MAX_TOKEN_LIFETIME:-PT10M}
+    ports:
+      - "8085:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    restart: unless-stopped
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: services/notification-service/Dockerfile
+    image: outingco/notification-service:latest
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      DB_URL: jdbc:mysql://mysql:3306/notification_service_db
+      DB_USERNAME: notification_svc
+      DB_PASSWORD: ${NOTIFICATION_DB_PASSWORD:?set NOTIFICATION_DB_PASSWORD in .env}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      # Tokens verified locally: keys from identity's JWKS (never called per request), revocations from Kafka.
+      # If Kafka is late/down, revoked tokens stay usable at most until exp (<= JWT_MAX_TOKEN_LIFETIME = X).
+      IDENTITY_JWKS_URI: http://identity-service:8080/.well-known/jwks.json
+      JWT_FALLBACK_PUBLIC_KEYS: ${JWT_FALLBACK_PUBLIC_KEYS:-}
+      JWT_MAX_TOKEN_LIFETIME: ${JWT_MAX_TOKEN_LIFETIME:-PT10M}
+    ports:
+      - "8086:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  kafka-data:

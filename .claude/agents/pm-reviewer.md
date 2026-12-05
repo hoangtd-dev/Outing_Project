@@ -17,7 +17,7 @@ Compare `docs/features/<NN>-<slug>/CLAUDE.md` with `SYSTEM_REQUIREMENTS.md` (inc
 
 ## Check `TASKS.md`
 - Every requirement/AC belongs to exactly one task; nothing missing.
-- Each task is difficulty ≤5 with a sensible rating, and ≤20 files (tests included). Ask for a split if underestimated.
+- Each task is difficulty ≤5 with a sensible rating, and ≤20 non-test files (test files do not count). Ask for a split if underestimated.
 - Dependencies are correct, no cycles; each task can be merged on its own.
 
 ## Rounds

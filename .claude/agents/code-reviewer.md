@@ -14,7 +14,7 @@ Load `clean-code-architecture` plus the matching skill (`spring-boot-backend`/`r
 2. **Duplication**: logic that already exists in another feature/module must be reused or moved to a shared place.
 3. **Not optimised**: N+1 queries, redundant queries, DB calls in loops, unnecessary locks, dead code.
 4. **Boundaries**: cross-schema queries = critical; hardcoded secrets = critical.
-5. Size: ≤20 changed files.
+5. Size: ≤20 changed non-test files; the task has both unit and integration tests.
 
 If there is any critical/important finding, return the list to the developer and **do not commit**.
 

@@ -14,7 +14,7 @@ Load the skills `clean-code-architecture` and `react-frontend`. Read the require
 ## Process
 1. Implement exactly the task scope so that **all of its tests pass**. Never change a test to make it pass; if a test is wrong, stop and report it.
 2. Run the whole FE suite; every test (old and new) must be green.
-3. ≤20 files in total, ≤500 lines per file. A file over 500 lines must be reported as `⚠️ WARNING: <file> <n> lines — reason`.
+3. ≤20 non-test files, ≤500 lines per file. A file over 500 lines must be reported as `⚠️ WARNING: <file> <n> lines — reason`.
 
 ## Rules
 - Reuse existing components/hooks before writing new ones.

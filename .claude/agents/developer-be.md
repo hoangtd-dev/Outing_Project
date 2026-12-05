@@ -14,7 +14,7 @@ Load the skills `clean-code-architecture`, `spring-boot-backend`, `microservice-
 ## Process
 1. Implement exactly the task scope so that **all of its tests pass**. Never change a test to make it pass; if a test is wrong, stop and report it.
 2. Run the whole suite: `cd backend && JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gradlew test`. Every test (old and new) must be green.
-3. Total change ≤20 files. If you are about to exceed it, stop and report so the task can be split.
+3. ≤20 changed non-test files (test files do not count). If you are about to exceed it, stop and report so the task can be split.
 
 ## Rules
 - Never query another service's schema; get cross-service data via REST or Kafka as described in `microservice-architecture`.

@@ -1,35 +1,38 @@
 # OutingCo
 
-Nền tảng web nội bộ quản lý outing (client, venue, session, booking, route, feedback, email). Backend: `backend/` (Spring Boot 3, Java 21, microservice, MySQL, Kafka). Hướng dẫn chạy: `backend/README.md`.
+Internal web platform for managing outings: clients, venues and risk assessments, sessions, bookings, pick-up routes, feedback and approved email notifications. The backend lives in `backend/` (Spring Boot 3, Java 21, microservices, MySQL, Kafka, Gradle); see `backend/README.md` for how to run it.
 
-## Tài liệu
-- `docs/requirements/SYSTEM_REQUIREMENTS.md`: requirement toàn hệ thống (kèm phụ lục spec gốc).
-- `CLAUDE.md`: index requirement (glossary, XF, A-xx, Q-xx).
-- `docs/features/<NN>-<slug>/CLAUDE.md`: requirement từng feature; `TASKS.md`: task còn lại (xoá khi code xong).
+## Documentation
+- `docs/requirements/SYSTEM_REQUIREMENTS.md`: system-wide requirements, including an appendix with the original spec.
+- `CLAUDE.md`: root requirement index (glossary, cross-feature rules XF, assumptions A-xx, open questions Q-xx).
+- `docs/features/<NN>-<slug>/CLAUDE.md`: requirements per feature; `TASKS.md`: remaining tasks (deleted once all are done).
 
-## Agent (`.claude/agents/`)
-| Agent | Model | Vai trò |
+## Agents (`.claude/agents/`)
+| Agent | Model | Role |
 |---|---|---|
-| pm-writer | sonnet | Viết requirement + `TASKS.md` (task độ khó ≤5, ≤20 file) |
-| pm-reviewer | opus | Review requirement + breakdown tối đa 2 vòng, không lưu file review |
-| tester | sonnet | Viết test cho **1 task** trước khi code (TDD) |
-| developer-be / developer-fe | sonnet | Code cho pass hết test, theo skill |
-| code-reviewer | sonnet | Chống regression, trùng lặp, chưa tối ưu; commit + push |
+| pm-writer | sonnet | Writes requirements + `TASKS.md` (difficulty ≤5, ≤20 non-test files per task) |
+| pm-reviewer | opus | Reviews requirements and breakdown, at most 2 rounds, no saved review files |
+| tester | sonnet | Writes unit and integration tests for **one task** before any code (TDD) |
+| developer-be / developer-fe | sonnet | Implements until every test passes, following the skills |
+| code-reviewer | sonnet | Checks regressions, duplication and performance; commits and pushes |
 
-## Skill (`.claude/skills/`)
-`clean-code-architecture` (chung) · `spring-boot-backend` · `microservice-architecture` · `react-frontend`.
+## Skills (`.claude/skills/`)
+`clean-code-architecture` (shared) · `spring-boot-backend` · `microservice-architecture` · `react-frontend`.
 
-## Luồng
+## Workflow
 ```
-pm-writer ⇄ pm-reviewer (tối đa 2 vòng) ─APPROVED─► TASKS.md
-  └─ mỗi task T<NN>-<k> (độ khó ≤5, ≤20 file):
-       tester (viết test, đang fail)
-         → developer (code tới khi pass hết test cũ + mới)
-         → code-reviewer ─CẦN SỬA─► developer
-         → ĐẠT: branch feat/<NN>-<task-slug>, commit "feat(<scope>): ...", push, xoá task khỏi TASKS.md (hết task thì xoá file)
+pm-writer ⇄ pm-reviewer (max 2 rounds) ─APPROVED─► TASKS.md
+  └─ per task T<NN>-<k> (difficulty ≤5, ≤20 non-test files):
+       tester (unit + integration tests, failing)
+         → developer (code until old and new tests pass)
+         → code-reviewer ─CHANGES NEEDED─► developer
+         → PASS: branch feat/<NN>-<task-slug> from develop, commit "feat(<scope>): ...",
+                 push, remove the task from TASKS.md (delete the file after the last task)
 ```
 
-## Quy ước
-- Branch: `feat/<NN>-<slug>`, `fix/<NN>-<slug>`. Commit: Conventional Commits (`feat(booking): ...`).
-- Mỗi PR = 1 task, ≤20 file.
-- Không query chéo schema giữa service; không commit `.env`/secret.
+## Conventions
+- All repository content is written in English.
+- Base branch: `develop`. Branches: `feat/<NN>-<slug>`, `fix/<NN>-<slug>`, `chore/...`, `docs/...`.
+- Commits: Conventional Commits with scope (`feat(booking): ...`).
+- One PR = one task, ≤20 non-test files.
+- No cross-schema queries between services; never commit `.env` or secrets.

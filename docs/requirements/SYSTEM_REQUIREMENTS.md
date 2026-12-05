@@ -7,6 +7,9 @@
 | R1 | 2026-12-05 | Fixes from tasks-review R1. **#8** Source is root `CLAUDE.md` R6.1: root registered A-200..A-218 (except A-207) and Q80..Q91 from AUTH_PLAN, XF-02.1/XF-02.7 updated per Q80; §2 "from the next request" changed to match §6.3 (immediate at identity-service, at most T + X at other services). **#9** §4.1 fixed the Booking lifecycle (only Wait-listed → Confirmed on promote; added Confirmed → Absent, soft delete of Confirmed/Wait-listed per BK-11) and Route (added Draft → In progress per A-114, soft delete Draft/Optimised). **#10** §7 dropped self-assigned IDs NF-06..NF-09: the first two rows use the source IDs AUTH_PLAN NFR-06/NFR-07, the last two are marked "summary, not a new requirement". **#18** §2 seed summary: Coordinator gains Client View (All) and Sensitive View (All); Admin explicitly has no Attendance permission. §8 adds dependency 07 → 05, 06; removed "can be done after the core" for TR-03 (not in root), keeping only the VN-02 phase split per Q9. |
 | R2 | 2026-12-05 | Per root R6.2: the parts of original spec v1.0 not recorded elsewhere merged into "Appendix: original spec excerpt" (field lengths, original requirement wording, original lifecycle, original Q1..Q10). Priority: this document (incl. appendix) > interim decisions/XF > feature files. Removed the path to the separate original spec file. No business rule changes. |
 | R3 | 2026-12-05 | Translated to English. No business rule changes. |
+| R4 | 2026-12-05 | Root R8: NDIS / Australian disability-provider revision. Scope: payroll and NDIS claiming/invoicing out of scope (done by ShiftCare and similar); the app captures complete data and exports it. New features 12–16 and summary §12. Business changes: short-notice (A-300), view audit (A-307), venue timezone (A-306), retention (A-308). |
+| R5 | 2026-12-05 | Root R8.1: §1, §2, §4, §4.1, §5.1, §5.2, §7, §8, §9 updated in place for R8 (out-of-scope view-audit line removed, venue timezone, new roles, new lifecycles, 12–16 dependencies and delivery order, Q104/Q106/Q120/Q125 in key questions). §12 updated (absence category, restrictive practice uses, transport consent setting). |
+| R6 | 2026-12-05 | Root R8.2: 03 tasks, 11 translated; under-18 client warning (A-368); restrictive practice uses recordable from a Picked up stop (A-314); redacted single-client export (A-335); excluded-stop optimisation rule (A-318). No other changes. |
 
 > This document is **requirements only**: no DB schema, API, framework or UI component. On conflict: this document (incl. Appendix: original spec excerpt) > root `CLAUDE.md` (interim decisions §6, XF) > feature files. §1–§11 are a summary: if the summary differs from root/feature files, the detail in root/feature files is correct; the appendix keeps the wording and lengths of original spec v1.0. Full tables and the A-xx/Q-xx registers live in root `CLAUDE.md`.
 
@@ -25,13 +28,16 @@
 - 09 Route: routes/stops, optimise via an external routing service, pick-up/skip.
 - 10 Feedback: engagement level, observation, per-client history.
 - 11 Notification: email templates, email groups, session email Draft → Approved → Sent/Failed.
+- 12 Worker screening & credentials; 13 Client care information & consents; 14 Incident management; 15 Staffing, ratios, vehicles & work records; 16 Data exports (R4, §12).
+- Context (R4): Australian disability provider delivering NDIS supports; staff under the SCHADS Award (MA000100). Session times use the venue's Australian timezone (A-306).
 
 **Out of scope (v1):**
 - Client login, self sign-up, public registration page (only a registration token is generated, A-09, A-80).
 - Payment/invoicing (Q10); notifications to clients/emergency contacts (Q8).
+- (R4) Payroll, award interpretation (SCHADS MA000100), NDIS claim generation, PRODA/myplace/portal integration, submission to the NDIS Commission: handled by external systems; the app only records data and exports it (§12).
 - Password policy, password reset/change, lockout after wrong passwords, MFA, rate limiting, SSO auto-provisioning (Q24, Q81, A-40).
-- Physical deletion / anonymisation / right to erasure (pending Q17).
-- General search/filter on lists (Q30); audit viewing (Q88); auditing views of sensitive data (A-155).
+- Physical deletion / de-identification (pending Q17, Q106; retention ≥7 years A-308).
+- General search/filter on lists (Q30); an audit-viewing screen (Q88) — views of sensitive data **are** audited and exportable (A-307).
 - Drop-off routes (A-31); merge fields in email templates (A-35); HTML email (A-163).
 
 ---
@@ -49,11 +55,15 @@
 | Risk assessor | Templates, assessments | Full RiskTemplate, RiskAssessment (incl. Deactivate, A-70) |
 | Driver | Assigned routes, pick-up | Route V/Start/Pick-up/Skip stop (Own); Client and Sensitive View (Own, A-66); Session View (Own) |
 | Approver | Approves session emails | Session emails V/Approve; Email groups View (A-161); Session View |
+| Support worker (R4) | Staff rostered to sessions | Own-rostered (A-332): Session View, Booking View, Attendance, Client Profiles/Sensitive data/Care information/Consents View; Incident Create; record own work records |
+| Incident reviewer (R4) | Classifies incidents, records Commission notifications | Incident View (non-Draft), Edit, Classify, Record notification, Close; Incident register export; Session View |
+
+R4 additions to existing roles: Coordinator gains credential View, Care/Consents View All, Roster, Vehicles C/V/E/X, work record approval, ratio override; Driver gains Care View (Own), Vehicles View, own work records; Admin gains all R8 permissions incl. exports and Void. Full tables: root `CLAUDE.md` §3.2 and §3.3; rollout on existing installations per A-367.
 
 Full seed table: root `CLAUDE.md` §3.2. Key notes:
 - Deactivate (X) also covers reactivate (A-51).
 - Creating a client needs `Client / Profiles / Create` **and** `Client / Sensitive data / View` (A-57).
-- Sensitive client fields: Email, Address, DOB, Phone, emergency contact (A-57); stop Location/pick-up address/map (A-119). Without Sensitive View a user sees only name, client number, case manager, Active.
+- Sensitive client fields: Email, Address, DOB, Phone, emergency contact, NDIS/plan fields (A-57, 04 CL-07); stop Location/pick-up address/map (A-119); absence data and notes (A-311). Without Sensitive View a user sees only name, client number, case manager, Active, funding type. Care information and consents need their own permission (A-332). Views are audited (A-307).
 - **Admin** (for lockout protection): Active, not deleted user with ≥1 non-deleted login account and the minimum permission set (A-48). The system never lets the Admin count reach 0 (XF-02.6).
 
 ---
@@ -91,6 +101,7 @@ Status names always stay in English: Draft, Published, In progress, Completed, C
 | 09 | Transport & Routes | Routes, stops, optimise, pick-up | TR-01..TR-12 | `docs/features/09-transport-routes/CLAUDE.md` |
 | 10 | Feedback | Engagement, observation, client history | FB-01..FB-03 | `docs/features/10-feedback/CLAUDE.md` |
 | 11 | Notifications | Email templates, email groups, session emails | NT-01..NT-07 | `docs/features/11-notifications/CLAUDE.md` |
+| 12–16 | (R4) Worker screening, Client care, Incidents, Staffing & vehicles, Data exports | See §12 | WS, CC, IN, SV, EX | `docs/features/12-…` to `16-…` |
 
 ### 4.1 Status lifecycle summary
 | Object | Lifecycle | Key notes |
@@ -103,6 +114,11 @@ Status names always stay in English: Draft, Published, In progress, Completed, C
 | Booking | Wait-listed → Confirmed (promote, one way); Confirmed → Attended (check-in); Confirmed → Absent (Mark absent); Attended ↔ Absent; Confirmed/Wait-listed → Cancelled; Confirmed/Wait-listed → soft delete (BK-11, only without stop/feedback, A-15, A-96) | No Confirmed → Wait-listed. Check-in/Absent only while session In progress (A-10). Cancelled is terminal (A-90). Details: 08 §4 |
 | Route | Draft → Optimised; Optimised → Draft (stop/Location/Departure change, A-113); Optimised → In progress; Draft → In progress (fallback without estimates, A-114); In progress → Completed; Draft/Optimised → soft delete (A-118, XF-01.2, XF-07.4) | Completed automatically when the last stop is processed (A-117). Details: 09 §4.1 |
 | Stop | Pending → Picked up / Skipped | Terminal, no undo (A-116); Skipped requires a note (A-29) |
+| Credential (R4) | Unverified → Verified; Verified → Unverified (key field edit); Unverified/Verified → Revoked; → soft delete | Expiry derived; holder cannot verify own (12 §4) |
+| Consent (R4) | Not recorded → Given/Refused; Given → Withdrawn/Refused; Refused/Withdrawn → Given | Never back to Not recorded; history kept (13 §4) |
+| Incident (R4) | Draft → Submitted → Under review → Closed; Closed → Under review (Reopen); Draft/Submitted/Under review → Voided | Never deleted; amendments only after Submit (14 §4) |
+| Roster entry (R4) | Rostered → Started / Removed | No removal after actual start (15 §4.1) |
+| Work record (R4) | Draft → Submitted → Approved; Submitted → Draft (Return); Approved → Submitted (Reopen) | Approver ≠ worker (15 §4.2) |
 | Session email | Draft → Approved → Sent / Failed; Failed → (Retry) Sent/Failed | Editing Approved returns to Draft; approver ≠ creator and ≠ last content editor (A-33, A-168) |
 
 ---
@@ -118,7 +134,8 @@ Status names always stay in English: Draft, Published, In progress, Completed, C
 - **GEN-08 Permissions:** checked server-side for every action.
 - **GEN-09 Address:** when entered, address line, city, postcode, country (ISO alpha-2) are required; lengths per A-152.
 - **Uniqueness:** only among non-deleted records, except user email and Microsoft External ID which are globally unique; emails trimmed and case-insensitive (A-19).
-- **Timezone/Currency:** one timezone and one currency for the organisation (A-36, A-37); prices have 2 decimals, max 9,999.99.
+- **Timezone/Currency:** organisation default timezone plus a venue timezone among Australian zones; all session time rules use the venue timezone (A-306, refining A-36). One currency, AUD (A-37); prices have 2 decimals, max 9,999.99.
+- **GEN-03 (R4):** Active flag also on credential types and vehicles.
 
 ### 5.2 Cross-feature rules (full table: root §5)
 | ID | Summary |
@@ -130,6 +147,11 @@ Status names always stay in English: Draft, Published, In progress, Completed, C
 | XF-05 | Editing a Published session (capacity, date, venue, times) and venue changes: warn, RA-13, Optimised routes back to Draft, blocked when a route is In progress |
 | XF-06 | Manual waitlist promotion on a freed place; Confirmed count never exceeds Max participants, even concurrently |
 | XF-07 | Complete session: Wait-listed auto-Cancelled, attendance locked, Draft/Optimised routes soft deleted |
+| XF-08 (R4) | Credential gate: non-compliant staff cannot be rostered or assigned as driver; route Start blocked; non-compliant staff not counted |
+| XF-09 (R4) | Consents and care information: transport consent (Block/Warn setting), consent-gated external geocoding/routing, booking/Start warnings, ratio and wheelchair facts |
+| XF-10 (R4) | Incidents: Complete warns about open incidents; client delete blocked while involved in an open incident |
+| XF-11 (R4) | Staffing ratio: Publish warning, Start block with audited override, booking warnings, Complete warns about unsubmitted work records |
+| XF-12 (R4) | Exports are read-only snapshots of stored values, audited as views |
 
 Interim decisions for direct conflicts D-1..D-4 (full session goes to waitlist, feedback after Completed, Skipped stop, venue Active): root §6.
 
@@ -169,7 +191,7 @@ Successful/failed logins (no password stored; login email stored only when well-
 |---|---|
 | NF-01 | Passwords stored non-recoverably, never shown/logged; Microsoft SSO supported; every action permission-checked server-side |
 | NF-02 | Client personal data and emergency contacts visible only to authorised staff; also hidden in the audit trail and not sortable by sensitive fields (A-57) |
-| NF-03 | Audit every change (GEN-01); no physical deletion (pending Q17) |
+| NF-03 | Audit every change (GEN-01) and, from R4, every view of sensitive/care/progress-note/incident data (A-307); no physical deletion, retention ≥7 years (A-308, pending Q17, Q106); Australian hosting (A-309, Q104) |
 | NF-04 | Paginated/sortable lists; clear per-field validation messages |
 | NF-05 | One web app, own DB, deployable as containers |
 | AUTH_PLAN NFR-06 | Credentials and tokens only travel over encrypted channels; encryption between internal services pending Q89 |
@@ -190,7 +212,14 @@ Successful/failed logins (no password stored; login email stored only when well-
               ├─ 09 routes (Confirmed booking, driver = user)
               ├─ 10 feedback (Attended booking, case manager)
               └─ 11 notifications (session, group = users, XF-01)
+R4:
+03 ── 12 worker-screening
+04 ── 13 client-care (shared view-audit component)
+12, 13, 07 ── 15 staffing/vehicles ── 09 (vehicle, capacity, driver gate)
+07, 09, 13 ── 14 incidents (outing-service)
+all ── 16 data-exports (shared export library)
 ```
+R4 delivery order: **12 and 13 before 15; 15 before the 07 Start/Complete changes; 16 last** (details root §9).
 Suggested order: **03 (Authentication first, CRUD after) → 04 → 05 → 06 → 07 → 08 → 09, 10, 11 (in parallel)**. 07 and 08 are built and tested as a pair because they share XF-01, XF-05, XF-06, XF-07. VN-02/VN-03 (catalogue import/sync) wait for Q9 and may be split into a later phase (root §9). TR-03 (routing/geocoding) depends on an external service (root §9).
 
 ---
@@ -208,6 +237,10 @@ Full register: root `CLAUDE.md` §8 (incl. Q80..Q91 registered from `AUTH_PLAN.m
 | Q4 | Risk score formula | Partial (interim formula A-100) |
 | Q33, Q43, Q53 | Sensitive client fields, absence reason/note, observation note | Sent together with Q17 (privacy) |
 | Q24, Q83, Q91 | Password policy/MFA; session lifetime; revocation delay X | Affect login security |
+| Q104 | Data residency (Australian hosting, APP 8) | **Blocks go-live** (with Q17) |
+| Q106 | Retention periods per state health records law / NDIS | **Blocks go-live** (with Q17) |
+| Q120 | Verify reportable incident categories and 24h / 5-business-day deadlines | **Blocks go-live** |
+| Q100, Q125 | Short-notice rule wording incl. no-show; restrictive practice reporting | Affect 08/16 data |
 
 ---
 
@@ -230,6 +263,38 @@ Full register: root `CLAUDE.md` §8 (incl. Q80..Q91 registered from `AUTH_PLAN.m
 5. Each feature lists its sensitive fields and the permission that may view them.
 6. Feature files never resolve cross-feature conflicts themselves; they propose additions to root.
 7. Every document change is recorded in that file's Revision log.
+
+---
+
+## 12. NDIS / Australian provider revision (R4, root R8) — summary
+Context: Australian disability provider delivering NDIS supports; staff employed under the SCHADS Award (MA000100). All regulatory figures below are secondary-source interim assumptions pending stakeholder/legal verification.
+
+**Scope boundary:** payroll, award interpretation and NDIS claiming/invoicing are done in external systems (e.g. ShiftCare). This app captures complete records and exports them (16); it never computes pay, generates claims or submits to PRODA/portals or the NDIS Commission.
+
+| # | Feature | Purpose | Req IDs | File |
+|---|---|---|---|---|
+| 12 | Worker Screening & Credentials | NDIS Worker Screening Check, WWCC, driver licence, first aid/CPR, configurable types, verification, expiry warnings; gate on assigned work (XF-08) | WS-01..WS-07 | `docs/features/12-worker-screening/CLAUDE.md` |
+| 13 | Client Care Information & Consents | Alerts, allergies, medication support, mobility/wheelchair, communication, BSP and restrictive practice authorisation (summary only), dietary needs, consents with expiry; separate permission and view audit (XF-09) | CC-01..CC-08 | `docs/features/13-client-care-information/CLAUDE.md` |
+| 14 | Incident Management | Incidents on sessions/routes, reportable classification, 24h / 5 business-day notification deadlines, overdue warnings, notification recorded (XF-10) | IN-01..IN-09 | `docs/features/14-incident-management/CLAUDE.md` |
+| 15 | Staffing, Ratios, Vehicles & Work Records | Group ratio and 1:1 needs, rostering support workers, Publish warning / Start block, vehicles and capacity, staff actual times/breaks/travel/km (XF-11) | SV-01..SV-12 | `docs/features/15-staffing-vehicles/CLAUDE.md` |
+| 16 | Data Exports | Attendance/cancellation dataset for claiming, staff work dataset for payroll, credential, care, incident, migration, access-log datasets (XF-12) | EX-01..EX-08 | `docs/features/16-data-exports/CLAUDE.md` |
+
+**Changed business rules:**
+- Short-notice cancellation: organisation setting default 7 days before the reference point (A-38), only for client-initiated cancellations of Confirmed bookings, and for Absent with category client no-show / cancelled on the day; applied period stored and exported (A-300, A-301, A-313; supersedes the 24-hour A-94; pending Q1, Q100).
+- Restrictive practice uses during outings recorded and exported for the provider's monthly reporting (A-314, Q125).
+- Transport consent enforcement setting, default Warn (A-316); external geocoding/routing only with information-sharing consent (A-318).
+- Staffing ratio: Start blocked when unmet; Coordinator/Admin override with reason (A-352); driver counting rule (A-317).
+- Client: Funding type, NDIS participant number (9 digits), plan management type, plan manager, plan dates (A-302); client number is an internal reference (A-303).
+- Service price / session / booking carry an NDIS support item number and unit; prices remain informational (A-304, A-305).
+- Timezone: per venue among Australian zones (A-306), replacing a single organisation timezone for session rules.
+- Privacy: health information is sensitive information under the Privacy Act 1988 (APPs) and state health records laws; views of sensitive/care/incident data are audited (A-307, supersedes A-155); retention ≥ 7 years (A-308, Q17, Q106); Australian hosting (A-309, Q104, blocking go-live with Q17).
+- Progress notes added to feedback as versioned case notes (A-312); emergency contact absence warns at booking/Start (A-310).
+- New roles: Support worker, Incident reviewer (root §3.3).
+
+**New go-live blockers:** Q104 (data residency), Q106 (retention periods), Q120 (incident rules verification), together with Q17.
+
+| 12–16 req IDs (R5) | WS-01..WS-07, CC-01..CC-09, IN-01..IN-10, SV-01..SV-13, EX-01..EX-08 |
+|---|---|
 
 ---
 

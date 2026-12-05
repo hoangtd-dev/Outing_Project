@@ -1,24 +1,5 @@
 # OutingCo: Root Requirement Index
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-03 | First version. Written from the initial master plan (now merged into `docs/requirements/SYSTEM_REQUIREMENTS.md`), section "Root CLAUDE.md" and the 6 mandatory points in its Conclusion: (1) Glossary, (2) XF-01..XF-03 plus new XF-04..XF-07, (3) 4 interim decisions for direct conflicts, (4) A-01..A-42 and Q1..Q30 (Q15, Q17 blocking), (5) feature file template and ID/AC conventions, (6) default roles and permission seed. No disagreements. Note: Q29 duplicates A-26, so A-26 is marked "interim assumption, pending Q29". |
-| R1 | 2026-12-03 | Fixes from review round 1 (root). **B1**: added A-43 (staff book after close; in v1 Registration closes is only stored and validated), D-1 points to A-43. **B2**: XF-03 fixes the template/assessment rule (dropped "File 06 to confirm"), added A-44 (draft on deleted/deactivated template, deleted parent, deleting the current assessment re-triggers the RA-13 warning). **B3**: XF-03 adds Session (A-45), Email group (A-46), Email template (A-47). Venue delete blocked while a session is not Completed/Cancelled. **B4**: defined "admin"; XF-02.6 blocks every path bringing the admin count to 0, incl. removing a role, deleting a role, removing a permission (A-48). XF-02.7 adds exceptions. **B5**: Q17 states it does not block writing/developing 03–11 but blocks go-live with real data; file 04 marks erasure Out of scope. **B6**: XF-01.2 fixes Draft/Optimised routes soft deleted, Completed routes kept. XF-01.3 is a suggestion to open the compose form, saved only when a group is chosen, can be skipped. **K1**: A-10 adds Mark absent only while In progress; note for 07 about the date precondition on Start (A-49). **K2**: A-19 adds trim and case-insensitivity for user email, login email, Microsoft matching. **K3**: XF-05.2 date change also re-checks RA-13, Optimised route back to Draft. **K4**: empty Valid until means no expiry (A-50, pending Q6). **K5**: seed states Edit after Completed is Admin only, Driver has Skip stop, Case manager creating a client can only assign self. **K6**: reactivate becomes A-51; A-39 applies only when an address is entered; GEN-06 adds the permission denied message (A-52). **K7**: XF-02.4 also covers deleted drivers. No disagreements. |
-| R2 | 2026-12-03 | Review round 2. (1) Synced the register with the body: A-02 (Draft/Optimised routes soft deleted, Completed kept), A-03 (suggestion only, saved when ≥1 group chosen), A-24 (venue delete blocked while a session is not Completed/Cancelled), A-39 ("when an address is entered"). Q table: Q7 and Q28 add A-43, Q6 adds A-50. (2) A-49 switched to option (a): Start when today ≥ session date, overdue sessions may be Started; file 08 states how check-in/out times are recorded when back-filled. Recommendations: A-46 block message lists the count and the emails; XF-02.6 notes lockout by deleting the last login account (details in 03). No new A. No disagreements. |
-| R3 | 2026-12-03 | Per review round 1 of file 03, #1, #2: redefined Admin (Active, ≥1 non-deleted login account, minimum permission set matching seed §3.2) in Glossary and A-48. XF-02.6 adds "delete login account", removing a permission in the minimum set, atomicity under concurrency. §4 Timezone adds Start session (A-49). No new A. No disagreements. |
-| R4 | 2026-12-03 | Merged from 03–06 (APPROVED). §7 adds A-53..A-68, A-70..A-79, A-100..A-109, A-140..A-143, A-145 (numbers and content kept). A-144 dropped as directed; A-146 does not exist in the files. §8 adds Q31..Q33, Q35..Q38, Q40. XF-03 client: delete blocked while any non-deleted booking exists on a session not Completed/Cancelled; feedback/FB-03 behaviour after deletion (A-154). XF-02.3/A-21: count non-deleted clients incl. inactive. Seed: RiskAssessment Deactivate (A-70), Create client needs Sensitive View (A-57), Deactivate includes reactivate. GEN-06: A-71 is a deliberate exception to A-41. Settled points from 05 §12: A-150 (Publish blocked when venue inactive, XF-05.4), A-151 (venue address change sends Optimised routes back to Draft, XF-05.3), A-152 (address lengths, GEN-09), A-153 (assessment when venue deleted, XF-03). No disagreements. |
-| R4.1 | 2026-12-03 | Per review R4: (1) XF-03 Client and A-154 use the term "active booking". (3) A-154: feedback of a deleted client is read-only. (4) XF-05.4/A-150: sessions Published before the venue was deactivated stay as is and Start normally; XF table adds triggers Publish and venue address change, Affected adds 05. (5) A-151 states how it differs from XF-05.2. (6) Q table adds assumptions: Q4 (with sub-questions), Q6, Q9, Q15, Q16, Q24, Q29. (7) A-155 for Q31. No disagreements. |
-| R5 | 2026-12-03 | Final merge from 07–11. §7: adds A-80..A-96, A-98, A-99 (07, 08), A-110..A-139 (09, 10, 11), A-160..A-168 (11, incl. A-166), A-170..A-179 (09); A-97 withdrawn, not registered; register sorted ascending (A-155 moved into place). A-16 updated per new XF-04.2. A-33 fixed to "Approver ≠ creator and ≠ last content editor (A-168)". A-98 states: Start time change blocked when a route is In progress, End time only change just warns. §8: adds Q41..Q44, Q50..Q57, Q59, Q60, Q70..Q72; Q41, Q44 Decided-interim; Q58 merged into Q14; Q43, Q53 sent with Q17/Q33; Q22, Q23 gain assumptions. XF: adds XF-07.4, XF-05.5; XF-04.2 allows cancel only for the 3 stop cases; XF-04, XF-05, XF-07 summary rows updated. Seed: Route adds Pick-up, Skip stop; Approver adds Email groups / View; Booking/Attendance drops "Admin: V" (no View action). No disagreements. |
-| R5.1 | 2026-12-03 | R-final: §9 feature index updated with new and child IDs. Synced root R5 references in 07, 08, 09, 10. No business changes. |
-| R6 | 2026-12-05 | Documentation change, no business rule changes. Created `docs/requirements/SYSTEM_REQUIREMENTS.md` (consolidated system requirements) replacing `OVERVIEW_REVIEW.md` (removed; conventions still in force moved into SYSTEM_REQUIREMENTS). Removed `LOGIN_EMAIL_CONFIRM_PLAN.md` (email confirmation code on login dropped; Local login returns tokens directly). References to the deleted `docs/reviews/` folder changed to "review round N". |
-| R6.1 | 2026-12-05 | Per tasks-review R1 points 8 and 18. (1) §7 registers A-200..A-206, A-208..A-218 from `docs/features/03-user-access/AUTH_PLAN.md` §10.1 (numbers and content kept; A-207 merged into A-211, not reused). (2) §8 registers Q80..Q91 from AUTH_PLAN §11; Q80 Decided (user). (3) XF-02.1, XF-02.7 updated per Q80: each service verifies tokens locally; session revocation and permission changes take effect immediately at identity-service (requests starting after T), at other services at most after T + X, X = short access token lifetime, default 10 minutes (A-205, A-215). The phrase "next request" in UM-05, UM-10, BR-2, AC-UM-10/18/22/39/51 of 03 is read under this bound. (4) §1, §3.2 replace `OVERVIEW_REVIEW.md` references with `docs/requirements/SYSTEM_REQUIREMENTS.md` (consolidated, replacement). No disagreements. |
-| R6.2 | 2026-12-05 | Removed dependency on the separate original spec file: parts of spec v1.0 not recorded elsewhere (field lengths, original requirement wording, original lifecycle, original Q1..Q10) merged into "Appendix: original spec excerpt" of `docs/requirements/SYSTEM_REQUIREMENTS.md`. Priority becomes: SYSTEM_REQUIREMENTS.md (incl. appendix) > interim decisions/XF > feature files. Removed every path to the original spec file in root, SYSTEM_REQUIREMENTS and feature files; phrases "deviates from spec"/"per spec §x" kept as historical names, now pointing to the appendix. No business rule changes. |
-| R7 | 2026-12-05 | Translated to English. No business rule changes. |
-| R8 | 2026-12-05 | NDIS / Australian disability-provider revision (SCHADS Award MA000100 staff), per binding user scope decisions: payroll and NDIS claiming/invoicing out of scope (ShiftCare and similar); the app captures complete, standards-aligned data and exports it (also for migration). New features 12 Worker screening & credentials, 13 Client care information & consents, 14 Incident management, 15 Staffing/ratios/vehicles/work records, 16 Data exports (§9). New XF-08..XF-12 (§5.1), A-300..A-364 (§7.1), Q100..Q142 (§8.1); seed additions incl. new roles Support worker and Incident reviewer (§3.3). Business logic changed: short-notice 24h constant → organisation setting default 7 days, client-initiated only (A-300 supersedes A-94; A-301 cancellation initiator); view audit of sensitive/care/incident data (A-307 supersedes A-155, Q31 Decided-interim); timezone per venue among Australian zones (A-306 refines A-36 and the Timezone row of §4); retention ≥7 years (A-308); Q17 reworded for Australian law (UK GDPR removed); NDIS client fields (A-302, A-303), support items (A-304, A-305), progress notes (A-312), emergency-contact warnings (A-310). Every regulatory number is a secondary-source assumption pending stakeholder/legal verification. Feature files 04, 05, 07, 08, 09, 10 received English R8 addenda that override their Vietnamese bodies; full translation of those bodies is pending. No disagreements. |
-| R8.1 | 2026-12-05 | Fixes for pm-reviewer round 1 of R8 (all REQUIRED 1–18 and RECOMMENDED 19–35). (1) 04, 05, 07, 08, 09, 10 CLAUDE.md and TASKS.md fully translated to English with R8 merged; superseded text removed. (3) Glossary adds Cancellation initiator, Support item, Venue timezone, Credential, Compliant, Rostered/counting/required staff, Care information/summary, Consent current, Progress note, Incident/Reportable/Became aware at, Work record, Vehicle; Short-notice row per A-300/A-301/A-313; Assigned new work includes rostering; status list and GEN-03 extended. (4) XF-02.8 and XF-03 R8 rows; Affected columns add 12–15. (5) §3.3 seed rewritten: Support worker Own-rostered Booking View, Attendance, Client Profiles View, Sensitive data View; ratio override = Start + override permission for Coordinator and Admin; incident permissions aligned with 14 (Drafts per A-315); EX-03/EX-04 permissions. (6) A-317 driver counting, A-328 Team leader. (7) XF-09.1/09.2 rewritten (A-316, A-318). (8) A-313 absence category. (9) EX-01/EX-07 columns. (10) Shared view-audit and export components (A-366). (11–13) Task ownership and dependencies fixed in all TASKS.md. (14) Missing ACs added. (15) A-346..A-349. (16) State machines for incidents, consents, work records, roster entries. (17) A-314, Q125. (18) Register fixes: A-94, A-155 Superseded; A-36 Refined; A-110 Amended; A-162 extended; A-351/A-352 revised; Q1, Q18, Q43, Q53, Q72 point to new A. Recommended: A-367 rollout (T12-0), Q100 extended, A-347, A-327, A-335/Q119, A-336, A-365, A-359/XF-11.4, one hook owner per outing-service hook, A-329, incidents in outing-service, Broken_Hill/Lord_Howe, delivery order (§9), progress-note rules. New A: A-313..A-319, A-327..A-329, A-335, A-336, A-346..A-349, A-359, A-365..A-367. New Q: Q118, Q119, Q125. No disagreements. |
-| R8.2 | 2026-12-05 | Round 2 APPROVED; 10 recommended follow-ups applied. (1) 11 CLAUDE.md/TASKS.md and 03 TASKS.md translated to English; 11 adds NT-04.3 (A-162 wording) and AC-NT-46. (2) A-342 reworded. (3) Q115 adds A-316; XF-11 trigger adds Complete; XF-11.3 before XF-11.4; Q120 before Q125. (4) 09 TR-16 split into TR-16.1/TR-16.2; AC-VN-45 split into AC-VN-45 (T05-9) and AC-VN-46 (T09-13). (5) AC-CC-13, AC-CC-29, AC-IN-12 reworded to API/contract level; end-to-end ACs AC-BK-75 (T08-13), AC-IN-33 (T14-1), AC-FB-35 (T10-7), AC-EV-62 (T07-17). (6) A-335 redaction for single-client export, Q119. (7) A-318: excluded stop fixed at its manual index; later estimates computed skipping its legs, flagged partial. (8) A-314: restrictive-practice use recordable from a Picked up stop before check-in; Q125. (9) A-368 under-18 client warning; XF-09.3. (10) T16-8, T16-9 ACs AC-EX-23, AC-EX-24. No disagreements. |
-
 ---
 
 ## 1. Purpose and how to read
@@ -84,72 +65,72 @@ Roles and permissions are **configurable** (UM-06..UM-10). The table below is on
 |---|---|
 | Administrator | Manages staff users, login accounts, roles, permissions, service prices, email templates, email groups |
 | Case manager | Responsible for clients. Registers clients and books them onto outings |
-| Outing coordinator | Events/sessions, venue choice, bookings, attendance, routes, session emails |
-| Risk assessor | Risk assessment templates, venue risk assessments |
+| Outing coordinator | Events/sessions, venue choice, bookings, attendance, routes, session emails; in this phase also risk assessment templates and venue risk assessments, and approves session emails (A-369) |
 | Driver | Views assigned routes, records pick-ups |
-| Approver | Approves session emails |
 | Client | **Not a login role.** Data only. |
+
+No separate Risk assessor, Approver or Incident reviewer role in this phase (A-369): the Outing coordinator does risk assessment and email approval; incidents are written by Support workers (and other reporters) and handled by Administrators.
 
 ### 3.2 Permission seed
 Legend: C=Create, V=View/List, E=Edit, D=Delete, X=Deactivate, plus specific actions. (Own) = Own scope per A-25.
 
-| Resource / Feature | Actions | Admin | Case mgr | Coordinator | Risk assessor | Driver | Approver |
-|---|---|---|---|---|---|---|---|
-| User / Staff users | C V E X D | all | V | V | – | – | – |
-| User / Login accounts | C V D | all | – | – | – | – | – |
-| Role / Roles & permissions | C V E D, Grant, Assign | all | – | – | – | – | – |
-| Client / Profiles | C V E X D, Reassign | all | C V E X (Own; on create can only assign self as case manager); Reassign: no | V (All) | – | V (Own: clients on own routes) | – |
-| Client / Sensitive data (personal, emergency contact) | View | all | V (Own) | V (All) | – | V (Own) | – |
-| Price / Service prices | C V E X D | all | V | V | – | – | – |
-| Venue / Venues | C V E D, X, Sync | all | V | C V E X | V | V | – |
-| RiskTemplate / Templates & questions | C V E X D | V | – | V | all | – | – |
-| RiskAssessment / Assessments | C V D X, Answer, Publish (X per A-70) | V | – | V | all | – | – |
-| Event / Events | C V E D | V | V | all | – | – | – |
-| Session / Sessions | C V E D, Publish, Start, Complete, Cancel | V | V | all | – | V (Own) | V |
-| Booking / Bookings | C V E D, Cancel, Promote | V | C V E, Cancel (Own) | all | – | – | – |
-| Booking / Attendance | Check-in, Check-out, Mark absent (incl. editing check-in/out and Absence reason) | – | – | all | – | – | – |
-| Route / Routes & stops | C V E D, Optimise, Start, Pick-up, Skip stop | V | – | all | – | V, Start, Pick-up, Skip stop (Own) | – |
-| Feedback / Feedback | C V E D, Edit after Completed | all | V (Own) | C V E D | – | – | – |
-| Notification / Email templates | C V E D | all | – | V | – | – | – |
-| Notification / Email groups | C V E D, Manage members | all | – | V | – | – | V (A-161) |
-| Notification / Session emails | C V E D, Approve, Send, Retry | V | – | C V E D, Send, Retry | – | – | V, Approve |
+| Resource / Feature | Actions | Admin | Case mgr | Coordinator | Driver |
+|---|---|---|---|---|---|
+| User / Staff users | C V E X D | all | V | V | – |
+| User / Login accounts | C V D | all | – | – | – |
+| Role / Roles & permissions | C V E D, Grant, Assign | all | – | – | – |
+| Client / Profiles | C V E X D, Reassign | all | C V E X (Own; on create can only assign self as case manager); Reassign: no | V (All) | V (Own: clients on own routes) |
+| Client / Sensitive data (personal, emergency contact) | View | all | V (Own) | V (All) | V (Own) |
+| Price / Service prices | C V E X D | all | V | V | – |
+| Venue / Venues | C V E D, X, Sync | all | V | C V E X | V |
+| RiskTemplate / Templates & questions | C V E X D | V | – | all | – |
+| RiskAssessment / Assessments | C V D X, Answer, Publish (X per A-70) | V | – | all | – |
+| Event / Events | C V E D | V | V | all | – |
+| Session / Sessions | C V E D, Publish, Start, Complete, Cancel | V | V | all | V (Own) |
+| Booking / Bookings | C V E D, Cancel, Promote | V | C V E, Cancel (Own) | all | – |
+| Booking / Attendance | Check-in, Check-out, Mark absent (incl. editing check-in/out and Absence reason) | – | – | all | – |
+| Route / Routes & stops | C V E D, Optimise, Start, Pick-up, Skip stop | V | – | all | V, Start, Pick-up, Skip stop (Own) |
+| Feedback / Feedback | C V E D, Edit after Completed | all | V (Own) | C V E D | – |
+| Notification / Email templates | C V E D | all | – | V | – |
+| Notification / Email groups | C V E D, Manage members | all | – | V (A-161) | – |
+| Notification / Session emails | C V E D, Approve, Send, Retry | V | – | all (Approve per A-134) | – |
 
 Notes:
 - `Booking / Attendance` has no View action. Admin sees attendance data through `Booking / Bookings / View`.
 - The Deactivate (X) action covers both deactivate and reactivate (A-51).
 - Creating a client needs both `Client / Profiles / Create` and `Client / Sensitive data / View` (Email is required and sensitive) (A-57).
 - `Feedback / Edit after Completed` is deliberately seeded for Administrator only. A coordinator who needs to edit after Completed must be granted it by an admin (A-32, pending Q14).
-- The seed is an interim assumption (A-25, pending Q15). Feature files may propose adjustments, recorded in the root Revision log.
+- The seed is an interim assumption (A-25, pending Q15). Feature files may propose adjustments to root.
 - Sensitive fields (NF-02, CL-03, CL-04): each feature must list exactly which fields are sensitive and which permission may view them (per `docs/requirements/SYSTEM_REQUIREMENTS.md`). Drivers/coordinators need emergency contact, address and phone while running an outing.
 
 ### 3.3 R8 seed additions
-New default roles: **Support worker** (staff rostered to sessions; A-351) and **Incident reviewer** (classifies incidents and records Commission notifications; A-341). New permissions are added to the system catalogue by each feature's first task; the one-off R8 seed (T12-0, A-367) creates the two roles where absent and grants the R8 rows below to Administrator and the R8 seed roles, on new **and** existing installations, without touching custom roles or previously removed grants (A-211).
+New default role: **Support worker** (staff rostered to sessions; A-351; also writes incident reports, A-341). New permissions are added to the system catalogue by each feature's first task; the one-off R8 seed (T12-0, A-367) creates the role where absent and grants the R8 rows below to Administrator and the R8 seed role, on new **and** existing installations, without touching custom roles or previously removed grants (A-211).
 
 "Own-rostered" = sessions the user is rostered to, from 2 days before the session date until 2 days after it is Completed (A-332).
 
-| Resource / Feature | Actions | Admin | Case mgr | Coordinator | Risk assessor | Driver | Approver | Support worker | Incident reviewer |
-|---|---|---|---|---|---|---|---|---|---|
-| Worker / Credential types | C V E X D | all | – | V | – | – | – | – | – |
-| Worker / Credentials | C V E D, Verify | all | – | V | – | – | – | – | – |
-| Client / Profiles | View | (unchanged) | (unchanged) | (unchanged) | – | (unchanged) | – | V (Own-rostered) | – |
-| Client / Sensitive data | View | (unchanged) | (unchanged) | (unchanged) | – | (unchanged) | – | V (Own-rostered; for emergency contacts) | – |
-| Client / Care information | View, Edit | all | V E (Own) | V (All) | – | V (Own, A-66) | – | V (Own-rostered) | – |
-| Client / Consents | View, Edit | all | V E (Own) | V (All) | – | V (Own) | – | V (Own-rostered) | – |
-| Booking / Bookings | View | (unchanged) | (unchanged) | (unchanged) | – | – | – | V (Own-rostered) | – |
-| Booking / Attendance | Check-in, Check-out, Mark absent, Record restrictive practice use | – | – | all | – | – | – | all (Own-rostered) | – |
-| Incident / Incidents | Create | yes | yes | yes | – | yes | – | yes | yes |
-| Incident / Incidents | View | All (incl. Drafts) | non-Draft involving own clients | All non-Draft | – | own reports | – | own reports | All non-Draft |
-| Incident / Incidents | Edit (amend), Classify, Record notification, Close | yes | – | – | – | – | – | – | yes |
-| Incident / Incidents | Void | yes | – | – | – | – | – | – | – |
-| Session / Sessions | View | (unchanged) | (unchanged) | (unchanged) | – | (unchanged) | (unchanged) | V (Own-rostered) | V |
-| Session / Sessions | Start with ratio override (requires Start) | yes | – | yes | – | – | – | – | – |
-| Session / Staffing | View, Roster | V | V | all | – | V (Own) | – | V (Own) | – |
-| Vehicle / Vehicles | C V E X D | all | – | C V E X | – | V | – | – | – |
-| Work / Work records | Record own, View, Edit, Approve, Return | V | – | all | – | Record own, V (Own) | – | Record own, V (Own) | – |
-| Export / Attendance, Staff work, Credential, Care, Migration, Access log datasets | Run | all (Care also needs Care information View All, A-361) | – | – | – | – | – | – | – |
-| Export / Incident register | Run | yes | – | – | – | – | – | – | yes |
+| Resource / Feature | Actions | Admin | Case mgr | Coordinator | Driver | Support worker |
+|---|---|---|---|---|---|---|
+| Worker / Credential types | C V E X D | all | – | V | – | – |
+| Worker / Credentials | C V E D, Verify | all | – | V | – | – |
+| Client / Profiles | View | (unchanged) | (unchanged) | (unchanged) | (unchanged) | V (Own-rostered) |
+| Client / Sensitive data | View | (unchanged) | (unchanged) | (unchanged) | (unchanged) | V (Own-rostered; for emergency contacts) |
+| Client / Care information | View, Edit | all | V E (Own) | V (All) | V (Own, A-66) | V (Own-rostered) |
+| Client / Consents | View, Edit | all | V E (Own) | V (All) | V (Own) | V (Own-rostered) |
+| Booking / Bookings | View | (unchanged) | (unchanged) | (unchanged) | – | V (Own-rostered) |
+| Booking / Attendance | Check-in, Check-out, Mark absent, Record restrictive practice use | – | – | all | – | all (Own-rostered) |
+| Incident / Incidents | Create | yes | yes | yes | yes | yes |
+| Incident / Incidents | View | All (incl. Drafts) | non-Draft involving own clients | All non-Draft | own reports | own reports |
+| Incident / Incidents | Edit (amend), Classify, Record notification, Close | yes | – | – | – | – |
+| Incident / Incidents | Void | yes | – | – | – | – |
+| Session / Sessions | View | (unchanged) | (unchanged) | (unchanged) | (unchanged) | V (Own-rostered) |
+| Session / Sessions | Start with ratio override (requires Start) | yes | – | yes | – | – |
+| Session / Staffing | View, Roster | V | V | all | V (Own) | V (Own) |
+| Vehicle / Vehicles | C V E X D | all | – | C V E X | V | – |
+| Work / Work records | Record own, View, Edit, Approve, Return | V | – | all | Record own, V (Own) | Record own, V (Own) |
+| Export / Attendance, Staff work, Credential, Care, Migration, Access log datasets | Run | all (Care also needs Care information View All, A-361) | – | – | – | – |
+| Export / Incident register | Run | yes | – | – | – | – |
 
-Notes: the reporter of an incident always views and edits their own Draft; Drafts are otherwise visible only to Administrators (A-315). Every staff user views their own credentials read-only (12 WS-07). Care information View is separate from `Client / Sensitive data / View` (A-332). Viewing care information, client sensitive data, progress notes and incidents is view-audited (A-307).
+Notes: the reporter of an incident always views and edits their own Draft; Drafts are otherwise visible only to Administrators (A-315). Incident classification, Commission notifications and closing are done by Administrators (A-341). Every staff user views their own credentials read-only (12 WS-07). Care information View is separate from `Client / Sensitive data / View` (A-332). Viewing care information, client sensitive data, progress notes and incidents is view-audited (A-307).
 
 ---
 
@@ -366,7 +347,7 @@ Every self-chosen value in a feature file must point here. No local assumptions.
 | A-66 | Driver Own scope = clients with a stop on the driver's own non-deleted routes in Draft/Optimised/In progress. Completed/deleted routes no longer count | 04, 09 | Q15 | Interim |
 | A-67 | Entering any emergency contact field requires name and primary phone | 04 | Q32 | Interim |
 | A-68 | No user undelete. Deleting a user does not delete login accounts (they stay blocked, login email remains taken). Login accounts cannot be edited in v1 | 03 | Q16 (login email occupancy part only) | Interim |
-| A-70 | Add action `RiskAssessment / Assessments / Deactivate` to the seed (Risk assessor) | 06 | – | Interim |
+| A-70 | Add action `RiskAssessment / Assessments / Deactivate` to the seed (Outing coordinator, A-369) | 06 | – | Interim |
 | A-71 | Shared by RA-13 (07) and VN-04 (05). Anyone with Session View or Venue View sees an indicator of whether a current assessment exists, with Valid until (or "never expires"). Details (score, answers, Expert analysis, OutingCo reference, Published at) and the link only with `RiskAssessment / Assessments / View`. Deliberate exception to A-41. Shared wording when absent: "No current assessment" | 05, 06, 07 | – | Interim |
 | A-72 | Template Name not unique | 06 | – | Interim |
 | A-73 | Multiple choice picks exactly 1 option | 06 | Q4 | Interim |
@@ -429,7 +410,7 @@ Every self-chosen value in a feature file must point here. No local assumptions.
 | A-131 | Email group Name unique among non-deleted groups, case-insensitive; groups may be empty | 11 | – | Interim |
 | A-132 | Session emails can be created for sessions in any status (except deleted) | 11 | – | Interim |
 | A-133 | Choosing a template copies Layout into Body, Subject empty; no later sync | 11 | – | Interim |
-| A-134 | Approver ≠ creator and ≠ last content editor (A-168); no override in v1 | 11 | Q22, Q55 | Interim |
+| A-134 | Approver (an Outing coordinator, A-369) ≠ creator and ≠ last content editor (A-168): another coordinator approves; no override in v1 | 11 | Q22, Q55 | Interim |
 | A-135 | Snapshot de-duplicates users across groups, sends to the staff user's email | 11 | Q23 | Interim |
 | A-136 | Failed emails cannot be edited, only Retried or deleted; snapshot keeps history of each attempt; Sent at = latest Delivered time | 11 | Q23 | Interim |
 | A-137 | Delete session email = soft delete in every status (per spec NT-07), except while sending | 11 | Q56 | Interim |
@@ -447,7 +428,7 @@ Every self-chosen value in a feature file must point here. No local assumptions.
 | A-154 | Delete client blocked while any active booking (Glossary: Confirmed, Wait-listed, Attended, Absent; Cancelled excluded; not deleted) exists on a session not Completed/Cancelled. After deletion: existing feedback kept in history with the stored name, read-only; no new feedback; FB-03 no longer shows the deleted client | 04, 08, 10 | Q17 | Interim |
 | A-155 | ~~v1 does not audit views of sensitive data~~ — replaced by A-307 | 04, 08, 09 | Q31 | **Superseded (R8)** |
 | A-160 | Subject, Body, Layout required (spec does not mark them req); every required text field checked non-empty after trim | 11 | – | Interim |
-| A-161 | Approver is seeded with `Notification / Email groups / View`, so they see groups, members and emails when approving. No permission exception | 11 | – | Interim |
+| A-161 | The Outing coordinator (approver, A-369) is seeded with `Notification / Email groups / View`, so they see groups, members and emails when approving. No permission exception | 11 | – | Interim |
 | A-162 | The system does not inspect Subject/Body content; the compose form reminds not to include sensitive client data, **care information, progress notes or incident details** (R8.1, 13 BR-CC-3) | 11 | Q60 | Interim |
 | A-163 | Body/Layout are plain text in v1 | 11 | Q59 | Interim |
 | A-164 | An Unknown send result counts as an error for the email status but is not automatically resent on Retry; the coordinator picks manually with a duplicate warning | 11 | Q23, Q57 | Interim |
@@ -529,9 +510,9 @@ All regulatory statements are from secondary sources and are **interim pending s
 | A-335 | (R8.1, R8.2) Consent type "Privacy collection notice provided" (APP 3/5) seeded; APP 12 access requests served interim by the single-client migration export with redaction: other clients' data and staff personal information (staff names replaced by role, no staff emails/phones/IDs) are excluded | 13, 16 | Q119 | Interim |
 | A-336 | (R8.1) External IDs: client "Claiming system client ID" ≤50 and staff "Payroll employee ID" ≤50, each unique among non-deleted records, exported | 04, 15, 16 | Q141 | Interim |
 | A-340 | Reportable incident categories (NDIS (Incident Management and Reportable Incidents) Rules 2018, secondary source): death, serious injury, abuse or neglect, unlawful sexual or physical contact/assault, sexual misconduct, unauthorised use of a restrictive practice. Deadline from awareness: 24 hours; unauthorised restrictive practice (without other harm): 5 business days | 14 | Q120 | Interim |
-| A-341 | New role Incident reviewer; reporters see own reports, case managers incidents involving own clients | 14 | – | Interim |
+| A-341 | No Incident reviewer role in this phase: Support workers (and other staff with Create) write incident reports; Administrators classify, record Commission notifications and close; reporters see own reports, case managers incidents involving own clients | 14 | – | Interim |
 | A-342 | Final report dates are recorded manually; follow-up report due date per A-347 | 14 | Q122 | Interim |
-| A-343 | In-app notification to reviewers on Submit; Draft older than 2 hours warns the reporter | 14 | – | Interim |
+| A-343 | In-app notification to Administrators on Submit; Draft older than 2 hours warns the reporter | 14 | – | Interim |
 | A-344 | Incidents are never deleted; Admin may Void with reason; post-submit changes are amendments | 14 | Q17 | Interim |
 | A-345 | Business days = Monday–Friday excluding public holidays configured by Administrator for the organisation | 14 | Q121 | Interim |
 | A-346 | (R8.1) 24-hour deadline = Became aware at + 24 elapsed hours (DST-safe). 5-business-day deadline = 23:59:59 (incident timezone) of the 5th business day after the awareness day; the awareness day is not counted; awareness on a non-business day starts counting the next business day. Became aware at is the reporter's awareness, used as proxy for the provider's | 14 | Q120 | Interim |
@@ -555,8 +536,9 @@ All regulatory statements are from secondary sources and are **interim pending s
 | A-364 | Background export files downloadable by the requester only for 24 hours | 16 | – | Interim |
 | A-365 | (R8.1) Staff work export default status filter = Approved; includes venue state and timezone | 16 | Q141 | Interim |
 | A-366 | (R8.1) Shared export library in the common module; each service produces datasets for its own data; view-audit records are stored per service and collected by the access-log export | 16, 13 | – | Interim |
-| A-367 | (R8.1) One-off R8 seed creates Support worker and Incident reviewer where absent and grants R8 permissions to Administrator and the R8 seed roles on new and existing installations; custom roles and removed grants untouched (A-211) | 03, 12 | Q87 | Interim |
+| A-367 | (R8.1) One-off R8 seed creates Support worker where absent and grants R8 permissions to Administrator and the R8 seed role on new and existing installations; custom roles and removed grants untouched (A-211) | 03, 12 | Q87 | Interim |
 | A-368 | (R8.2) Booking a client whose DOB makes them under 18 on the session date while the session's "children/young people attending" flag is No shows a non-blocking warning (prompting the coordinator to set the flag, which triggers WWCC requirements); no DOB → no warning | 08, 15 | Q111 | Interim |
+| A-369 | No separate Risk assessor, Approver or Incident reviewer role in this phase: the Outing coordinator holds the risk assessment and session email Approve permissions; incident handling is done by Administrators | 03, 06, 11, 14 | Q55 | Interim |
 
 ---
 

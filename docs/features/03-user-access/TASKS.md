@@ -1,13 +1,5 @@
 # 03 User & Access Management: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version, per feature 03 `CLAUDE.md` R2 (final). Lists only the remaining work; implemented identity-service parts are under "Implemented". |
-| R1 | 2026-12-05 | Tasks-review R1. #1 user events via the existing Kafka transactional outbox: T03-1 (created, updated), T03-3 (deleted), T03-6/T03-7 (effective permission changed, incl. Route permissions for A-110), T03-8 (deactivated, reactivated, shared event contract). #7 AC-UM-23 split: deactivate (implemented), delete (T03-3), remove role (T03-7). #11 "Implemented" lists real functions; revocation via the outbox; AC-AUTH-01..26 are regression; T03-2 keeps only "other user → not found" and depends on T03-1. #12 A-55 in T03-1; delete role (incl. lockout, AC-UM-18, AC-UM-28) in T03-6; client count per case manager API is in T04-2. |
-| R2 | 2026-12-05 | Root R8.2: **translated to English**. R8 notes: the R8 role/permission rollout is T12-0 (12 TASKS.md, A-367); staff DOB (for A-327) and payroll employee ID (T15-7, A-336) are read through T03-8's lookup; A-110 amended (driver compliance via 12). No change to 03 tasks' scope. |
-| R3 | 2026-12-05 | Added T03-10 for root A-369 (no Risk assessor/Approver default roles; Outing coordinator takes their permissions). |
-
 ## Implemented (identity-service, no task)
 Existing functions: Local login (tokens returned directly, no email confirmation code step), Microsoft login, token refresh with rotation and reuse detection, logout, `/me` (name, email, DOB, phone, roles, login accounts without password, effective permissions per AUTH-13), JWKS, session revocation propagated to other services via the Kafka transactional outbox, deactivate/reactivate user, delete login account, Admin lockout guard (deactivate, delete login account), seed (93 permissions, 6 roles, bootstrap Admin).
 

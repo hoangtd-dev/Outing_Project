@@ -1,14 +1,5 @@
 # 10 Feedback: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version, per `CLAUDE.md` 10 R-final and root R5.1. Service: outing-service. Each requirement and AC in exactly one task. |
-| R1 | 2026-12-05 | Tasks-review round 1: real IDs as dependencies; BR-03 in T10-1; A-128 only in T08-8 (T10-3 reuses). |
-| R2 | 2026-12-05 | Root R8: T10-7 progress notes. |
-| R3 | 2026-12-05 | Root R8.1: **translated to English**. T10-7 covers FB-04.1..04.3, BR-08 and ACs AC-FB-28..34. |
-| R4 | 2026-12-05 | Root R8.2: AC-FB-35 added to T10-7. |
-
 ## General notes
 - Upstream: 08 (T08-7, T08-8 incl. A-128), 07 (T07-2, T07-5, T07-6), 04 (T04-2, T04-4, T04-5, T04-6), 03 (Edit after Completed seeded), 13 (T13-2 shared view-audit component), 14 (T14-1 incident create).
 

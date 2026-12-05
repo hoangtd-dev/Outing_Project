@@ -1,12 +1,5 @@
 # 14 Incident Management
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version (root R8). Owner of XF-10. A-340..A-345, Q120..Q124. Categories and deadlines from secondary sources, pending legal verification (Q120). The app records the external notification; it never submits to the NDIS Commission. |
-| R1 | 2026-12-05 | Root R8.1 (review round 1): record content extended per NDIS incident record expectations (support being provided, the person's involvement and views, contact details of people involved/witnesses, investigation findings, corrective actions) (A-348); deadline computation made exact (A-346: 24 elapsed hours; 5 business days ends at the end of the 5th business day after the awareness day); IN-05 thresholds registered (A-349); follow-up report due date computed (A-347); permissions aligned with root §3.3 (Coordinator Create/View, no Edit; Drafts visible only to the reporter and Administrators, A-315); full state machine with editors per state; incidents live in outing-service. New ACs AC-IN-17..AC-IN-32. No disagreements. |
-| R2 | 2026-12-05 | Root R8.2: AC-IN-12 reworded to the open-incident API (end-to-end AC-EV-62 in T07-17); AC-IN-33 added (view audit end-to-end, T14-1). |
-
 ---
 
 ## 1. Purpose & Scope

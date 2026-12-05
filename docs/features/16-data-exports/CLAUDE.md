@@ -1,12 +1,5 @@
 # 16 Data Exports
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version (root R8). Owner of XF-12. No payroll logic, no claim generation, no PRODA/portal integration. |
-| R1 | 2026-12-05 | Root R8.1 (review round 1): register references aligned with root (A-360..A-366; R0 cited A-365/A-366 before they existed). EX-01 adds transport columns (transported, route ID, route km, passenger count), counting staff, absence category, claiming client ID; EX-02 adds venue state/timezone, payroll employee ID, default status filter Approved (A-365); EX-05 includes restrictive practice uses (08 BK-12); EX-07 adds feedback and progress notes, routes and stops, roster entries; per-dataset permissions incl. EX-03, EX-04; shared export library in the common module with per-service datasets (A-366); EX-06 collects each service's view-audit store. New ACs AC-EX-13..AC-EX-22. No disagreements. |
-| R2 | 2026-12-05 | Root R8.2: EX-07 single-client redaction (A-335, Q119); AC-EX-23 (transport datasets, T16-8), AC-EX-24 (staff users without password, T16-9), AC-EX-25 (redaction, T16-7). |
-
 ---
 
 ## 1. Purpose & Scope

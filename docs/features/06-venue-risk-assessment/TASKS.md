@@ -1,12 +1,5 @@
 # 06 Venue Risk Assessment: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version, split from 06 `CLAUDE.md` (R2 final). Service: venue-service (with 05). Every requirement ID and AC belongs to exactly one task. |
-| R1 | 2026-12-05 | Tasks-review round 1. **#3**: T06-1 depends on T05-1; T06-4 depends on T05-2; T06-8 depends on T07-2's sessions-by-venue API. **#4**: T06-4 adds an interim guard "block every question change on a used version" (RA-03.1 checked at save time) so T06-4/T06-5 merge independently before T06-6; T06-6 replaces the guard with creating version n+1. **#6**: permission seeding removed from T06-1, uses the permissions already seeded in identity-service (incl. `RiskAssessment / Assessments / Deactivate`, A-70); T06-1 file estimate reduced from 14 to 12. No disagreements. |
-| R2 | 2026-12-05 | Translated to English. Permissions are granted to the Outing coordinator (root A-369, no Risk assessor role); task scope unchanged. |
-
 General notes:
 - 06 lives in venue-service with 05. T06-1 depends on T05-1 (Venue entity with Active, soft delete).
 - RiskTemplate/RiskAssessment permissions (incl. Deactivate, A-70) are seeded in identity-service (UM-07, the single system-defined list) and granted to the Outing coordinator (A-369). 06 tasks only check permissions, they do not seed.

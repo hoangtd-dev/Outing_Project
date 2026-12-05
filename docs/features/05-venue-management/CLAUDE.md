@@ -1,17 +1,5 @@
 # 05 Venue Management
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-03 | First version from original spec §5 (VN-01..VN-04). D-4/A-24 (Active), XF-03, A-26. VN-02 depends on Q9. |
-| R0.1 | 2026-12-03 | Synced with root R1: A-61..A-64; venue delete also blocked by In progress sessions; A-50..A-52; AC-VN-20..21. |
-| R1 | 2026-12-03 | Review round 1: Phase 1 / Phase Q9; sync scope (A-142); A-140, A-141, A-143; BR-1 extended; A-71 behaviour; Q35..Q37; AC-VN-22..37. No disagreements. |
-| R2 (final) | 2026-12-03 | APPROVED round 2 with final recommendations (A-144 dropped; A-102, A-109, Q40; shared "No current assessment" wording; Phase Q9 markers). |
-| R3 | 2026-12-03 | Synced with root R4: A-152 lengths; A-150; A-151; A-153; AC-VN-39..42. |
-| R4 | 2026-12-05 | Root R8 addendum: VN-05 venue timezone. |
-| R5 | 2026-12-05 | Root R8.1: **whole file translated to English**, addendum merged. VN-05 allowed zones include Australia/Broken_Hill and Australia/Lord_Howe (review #31); AC-VN-44 rephrased to the session's local offset. AC-VN-45 added (timezone change warning). No disagreements. |
-| R6 | 2026-12-05 | Root R8.2: AC-VN-45 split into AC-VN-45 (warning and event, T05-9) and AC-VN-46 (route reset, T09-13). |
-
 ## 1. Purpose & Scope
 **Purpose:** staff maintain the venue catalogue, synchronise with the global catalogue without overwriting local edits, see the current risk assessment of a venue, and set the venue's timezone used for all session time rules.
 

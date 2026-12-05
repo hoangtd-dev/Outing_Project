@@ -1,13 +1,5 @@
 # 04 Client Management: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version, per feature 04 `CLAUDE.md` R3. |
-| R1 | 2026-12-05 | Tasks-review R1. #1 client events (created, updated incl. address change, deactivated/reactivated, case manager changed, deleted) in T04-2, T04-4, T04-5, T04-6; T04-2 adds a client lookup API and a count API of non-deleted clients per case manager for T03-9. #2 price lookup in T04-1, client lookup in T04-2; T04-8 integration tests only; T04-6 depends on T08-11. #3 real task IDs. #13 T04-2 minimal masking; list/sort/Own scope split into T04-9. |
-| R2 | 2026-12-05 | Root R8: added T04-10, T04-11, T04-12. |
-| R3 | 2026-12-05 | Root R8.1: **translated to English**. T04-3 no longer covers A-155 (Superseded); T04-12 is the only owner of sensitive-data view audit (A-307). T04-10 adds the claiming system client ID (A-336) and AC-CL-51; T04-13 adds Support worker Own-rostered scope (AC-CL-52); T04-6 adds the open-incident guard (AC-CL-53). AC-CL-54 added to T04-10. |
-
 ## Tasks
 | ID | Name | Scope | Difficulty | Estimated files | Depends on |
 |---|---|---|---|---|---|

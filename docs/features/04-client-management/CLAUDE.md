@@ -1,16 +1,5 @@
 # 04 Client Management
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-03 | First version from original spec §4 (CL-01..CL-06), client profiles and service prices. Applies XF-02.3, XF-03, A-21, A-23, A-25, A-37. |
-| R0.1 | 2026-12-03 | Synced with root R1: renumbered proposals to A-57..A-60, A-55. CL-01.1 per seed K5. Out of scope uses Q17 wording. Reactivate A-51; A-39 only when an address is entered; "permission denied" (A-52). |
-| R1 | 2026-12-03 | Review round 1: sensitive-field write rules (CL-04.1..04.3, A-57), inactive client only blocks new bookings (A-65), driver Own scope (A-66), measurable CL-03 (CL-03.1..03.3), proposals Q31..Q33, delete-client gap raised to root, ACs AC-CL-25..44, emergency contact partial entry (A-67). No disagreements. |
-| R2 (final) | 2026-12-03 | APPROVED round 2; split AC-CL-27/43/44; seed note for A-57; Deactivate includes Reactivate. |
-| R3 | 2026-12-03 | Synced with root R4/R4.1: delete client blocked while an active booking exists on a session not Completed/Cancelled (XF-03, A-154); feedback after client deletion per A-154; AC-CL-45. |
-| R4 | 2026-12-05 | Root R8 (NDIS/AU) addendum: CL-07, CL-05.1, CL-03.4, A-303, A-307, A-308. |
-| R5 | 2026-12-05 | Root R8.1 (review round 1 of R8): **whole file translated to English**, addendum merged. BR-4 now requires view audit (A-307; A-155 Superseded). Added Claiming system client ID (A-336), privacy collection notice reference (13 consents, A-335), retention (A-308), client delete blocked by open incidents (XF-10.2), Support worker Own-rostered scope (A-332). Care information and consents live in 13. New ACs AC-CL-51..AC-CL-54. No disagreements. |
-
 ---
 
 ## 1. Purpose & Scope

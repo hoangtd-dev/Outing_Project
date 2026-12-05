@@ -1,17 +1,5 @@
 # 07 Events & Sessions
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-03 | First version, written as a pair with 08. Sources: original spec §7, root R2 (XF-01, XF-03, XF-05, XF-07, D-1, A-01..A-09, A-26, A-43..A-45, A-49, A-50). Proposed A-80..A-87. |
-| R1 | 2026-12-03 | Review round 1 (07-08): BR-Time for Start/End time (A-98); EV-09 persistent RA-13 warning; Q41; cancel reason ≤236; Publish past date (A-99); A-82 naming; ACs AC-EV-37..45; EV-05.1; EV-08.1. No disagreements. |
-| R2 | 2026-12-03 | Review round 2: Q41 interim (XF-07.4); EV-09 per A-71; XF-05.4/A-150; BR-Time naming; email suggestion A-166; ACs AC-EV-49..53. No disagreements. |
-| R-final | 2026-12-03 | Synced with root R5 (XF-07.4). |
-| R3 | 2026-12-03 | Final (APPROVED round 3). |
-| R4 | 2026-12-05 | Root R8 (NDIS/AU) addendum: EV-10, EV-11, staffing/care/incident checks. |
-| R5 | 2026-12-05 | Root R8.1: **whole file translated to English**, addendum merged. Timezone references (A-36) replaced by the venue timezone (A-306). Ratio override per A-352 (revised): Coordinator or Administrator with `Session / Sessions / Start` + `Start with ratio override`, mandatory reason, Administrators notified in-app. Complete warns about unsubmitted work records (A-359) and open incidents (XF-10.1). Start re-checks credentials and lists care warnings. Session ratio and children flag are owned by 15 (fields listed here for completeness). New ACs AC-EV-58..AC-EV-61. No disagreements. |
-| R6 | 2026-12-05 | Root R8.2: AC-EV-62 (end-to-end Complete warning for open incidents, T07-17). |
-
 ---
 
 ## 1. Purpose & Scope

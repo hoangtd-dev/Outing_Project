@@ -1,14 +1,5 @@
 # 03 User & Access Management
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-03 | First version, written from original spec §3 (now in the `SYSTEM_REQUIREMENTS.md` appendix) (UM-01..UM-10), following root template §10 and XF-02 (owner). |
-| R0.1 | 2026-12-03 | Aligned with root R1: renumbered A-43..A-46 → A-53..A-56. BR-3/BR-4 per XF-02.6 R1. A-51, A-52. AC-UM-28..30. |
-| R1 | 2026-12-03 | Fixes from review round 1, referencing root R3: Admin = Active user + ≥1 non-deleted login account + minimum permission set; XF-02.6 adds delete login account, atomic. **#1** BR-3 references XF-02.6 R3, adds delete login account; admin deleting their own login account (BR-3.1); AC-UM-31..35 (last account, scenarios A/B, concurrent account deletion / role removal). **#2** No local Admin definition, only references Glossary/A-48 R3. **#3** UM-03.2: every failure case uses the same generic message; AC-UM-36..41. **#4** Split A-54 into A-54 (user without role) and A-68 (no undelete, deleting a user does not delete login accounts); defined "own profile" (UM-11, A-53), AC-UM-42. **#5** Dropped the Sensitive flag for staff DOB/Phone (A-53, pending Q38); Unique column states trim + case-insensitive; role name unique case-insensitively (A-145). **#6** Actor by permission; Reactivate uses Deactivate; Active not editable via Edit; login accounts can be created/roles assigned for Inactive users. **#7** v1 does not edit login accounts; delete user does not cascade. **#8** §7 extended. **#9** BR-6, BR-5.1 reference only. **#10** AC-UM-43..50. **#11** Out of scope clarified; A-22 added to §10; the first bootstrap admin is an operational constraint. No disagreements. |
-| R2 (final) | 2026-12-03 | APPROVED round 2, final recommendations applied: (1) BR-2: deleting any login account refuses every session opened with it from the next request; AC-UM-51 added. (2) Dropped the "number pending" label on A-145; A-68 states Q16 applies only to the login email occupancy part. (3) §12 proposes root clarify A-21/XF-02.3 counts non-deleted clients incl. inactive. (4) AC-UM-31 says "user with User / Login accounts / Delete who is not an Admin"; AC-UM-43 Then = "permission denied". |
-| R3 | 2026-12-05 | Translated to English. No business rule changes. |
-
 ## 1. Purpose & Scope
 **Purpose:** manage staff users, login accounts (Local/Microsoft), roles and permissions. Ensure only active users with the right permissions can log in and act.
 

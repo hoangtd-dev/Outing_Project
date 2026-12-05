@@ -1,11 +1,5 @@
 # 12 Worker Screening & Credentials: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version (root R8). Service: identity-service. |
-| R1 | 2026-12-05 | Root R8.1 (review round 1): new T12-0 owns all R8 role/permission grants (review #19, A-367) after every R8 catalogue entry; catalogue entries stay in each feature's first task. T12-4 is transport-service only; the roster gate and AC-WS-10, AC-WS-12 belong to T15-2; AC-WS-19 moved to T12-4. New ACs AC-WS-20..26 assigned. Dependencies re-checked: acyclic. |
-
 | ID | Name | Scope | Difficulty | Estimated files | Depends on |
 |---|---|---|---|---|---|
 | T12-1 | credential-type-crud | WS-01, A-320, A-322, A-328 (Team leader flag); permission catalogue entries (Worker/*). AC-WS-01, AC-WS-02, AC-WS-18 | 2 | 12 non-test (entity, repo, service, controller, 3 DTO, mapper, migration, seed types, catalogue entries, validator); tests: 4 | T03 (implemented) |

@@ -1,18 +1,5 @@
 # 09 Transport & Routes
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-03 | First version. Sources: original spec §9 (TR-01..TR-06), root R3 (XF-01.2, XF-02.4, XF-04, XF-05.2, D-3, A-02, A-11, A-16, A-25, A-29..A-31, A-45), files 07 and 08 R0. Proposed A-110..A-119, Q50..Q52. |
-| R1 | 2026-12-03 | Review round 1 vs root R4: TR-10 (proposed XF-07 route handling); Optimise while Published or In progress; Picked up/Skipped stops never removed (TR-02.2); Date change clears Departure time; routes end at the venue (A-171); client address change (A-172); Map link sensitive (A-119); Driver View Own; fallback Start from Draft (A-114); more ACs. No disagreements. |
-| R2 | 2026-12-03 | Review round 2: TR-11 only A-172; TR-12 venue address change (XF-05.3, A-151); AC-TR-44 rewritten. |
-| R2.1 | 2026-12-03 | Review round 2 (correct copy): invariants BR-10/A-178; A-179; TR-02.2 cancel only; Start time change (A-98); TR-08.1 Draft sessions; TR-09.1 warning; TR-04 map rule for drivers; A-155 referenced. No disagreements. |
-| R3 (final) | 2026-12-03 | APPROVED round 3 with 4 final recommendations. |
-| R-final | 2026-12-03 | Synced with root R5 (XF-07.4, XF-05.5, A-98). |
-| R4 | 2026-12-05 | Root R8 addendum (driver credentials, vehicle, consents, care summary, incidents). |
-| R5 | 2026-12-05 | Root R8.1: **whole file translated to English**, addendum merged. Driver rule A-110 amended: the driver must be compliant for kind Driver on the session date (XF-08); organisation timezone (A-36) replaced by the venue timezone (A-306). New TR-13 (vehicle and capacity), TR-14 (consent checks at add stop, Optimise, Start route and vehicle change; transport consent enforcement setting A-316, default warn; third-party sharing consent A-318), TR-15 (driver compliance), TR-16 (care summary, incident entry, km for work records). A-155 references replaced by A-307. New ACs AC-TR-60..AC-TR-72. No disagreements. |
-| R6 | 2026-12-05 | Root R8.2: TR-16 split into TR-16.1 (care summary, T13-5) and TR-16.2 (incident entry, T14-1); TR-14.3 states that the excluded stop is fixed at its manual index and later estimates are computed skipping its legs (A-318); AC-TR-66 updated. |
-
 ---
 
 ## 1. Purpose & Scope

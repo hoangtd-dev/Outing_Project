@@ -1,12 +1,5 @@
 # 13 Client Care Information & Consents
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version (root R8). Owner of XF-09. Health information is sensitive information under the Privacy Act 1988; regulatory statements pending verification (Q104, Q106). |
-| R1 | 2026-12-05 | Root R8.1 (review round 1): register references aligned with root (A-307, A-308, A-310, A-316, A-318, A-330..A-335; the "A-330..A-337" range in R0 was wrong). Transport consent enforcement setting (A-316, default Warn) and re-checks at Optimise/Start/vehicle change (09 TR-14); information-sharing consent rule A-318. Full consent state machine. New consent type "Privacy collection notice provided" (APP 3/5, A-335); APP 12 access requests pending Q119. Shared view-audit component (CC-09). New ACs AC-CC-18..AC-CC-33; AC-CC-04 checks the log directly. No disagreements. |
-| R2 | 2026-12-05 | Root R8.2: AC-CC-13 and AC-CC-29 reworded to API/contract level; end-to-end ACs added in hook-owning tasks (AC-BK-75 T08-13, AC-IN-33 T14-1, AC-FB-35 T10-7). |
-
 ---
 
 ## 1. Purpose & Scope

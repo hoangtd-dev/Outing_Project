@@ -1,11 +1,5 @@
 # 12 Worker Screening & Credentials
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version (root R8). Owner of XF-08. A-320..A-326, Q110..Q114. Regulatory facts are secondary-source, pending verification. |
-| R1 | 2026-12-05 | Root R8.1 (review round 1): DOB-linked data removed from §2; under-18 staff warning uses the staff DOB of 03 (A-327); NDIS Worker Screening Check default validity 60 months (A-320); compliance kind **Team leader** added (A-328); compliance API receives the session's local date from the caller (A-329); full lifecycle with forbidden transitions; XF-02 effects (A-319); new ACs AC-WS-20..AC-WS-26. No disagreements. |
-
 ---
 
 ## 1. Purpose & Scope

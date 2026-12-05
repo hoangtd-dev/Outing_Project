@@ -1,14 +1,5 @@
 # 08 Bookings & Attendance: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version, split from `CLAUDE.md` 08 (R3 final). Service: outing-service (with 07). Every requirement ID and AC belongs to exactly one task. XF-06 (waitlist concurrency) and XF-04.2 (cancel with stop) have their own tasks. |
-| R1 | 2026-12-05 | Tasks-review round 1. #1: booking events (created with status, status changed, cancelled, promoted, deleted) in T08-1, T08-2, T08-4, T08-5, T08-6, T08-9. #2: T08-11 no longer depends on 04. #3: real task IDs as dependencies. #6: permission seed removed from T08-1 (identity-service seed). Rec 15: atomicity with Start route (A-178) uses T09-8's guard API. Rec 17: BR-01 in T08-1; A-128 implemented once in T08-8. No disagreements. |
-| R2 | 2026-12-05 | Root R8: T08-4 logic changed to A-300; T08-12, T08-13 added. |
-| R3 | 2026-12-05 | Root R8.1 (review round 1 of R8): **translated to English**. Duplicate ownership removed: T08-4 alone owns short-notice (A-300, A-301) with AC-BK-48, 61, 62, 63, 67, 68; AC-BK-16, 17, 49 withdrawn. T08-12 now owns only the switch to the venue timezone (A-306) and takes AC-BK-29 from T08-7. T08-5 adds AC-BK-66. T08-13 owns the booking-side warning hook (one owner per outing-service hook, review #27). New T08-14 (absence category, A-313), T08-15 (support worker Own-rostered scope, A-332), T08-16 (restrictive practice use, A-314). Summary counts fixed. |
-| R4 | 2026-12-05 | Root R8.2: T08-13 adds A-368 and AC-BK-75, 77; T08-16 adds recording from a Picked up stop (AC-BK-76) and depends on T09-7. |
-
 General notes:
 - T07-x tasks are in `docs/features/07-events-sessions/TASKS.md`. Clients and service prices (04) live in client-service; routes/stops (09) in transport-service; feedback (10) and incidents (14) in outing-service.
 - Booking permissions are seeded in identity-service (UM-07; R8 grants by T12-0); 08 tasks only check permissions.

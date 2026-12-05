@@ -1,12 +1,5 @@
 # 13 Client Care Information & Consents: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version (root R8). Service: client-service. |
-| R1 | 2026-12-05 | Root R8.1: T13-2 builds the **shared view-audit component** in the common module (CC-09, review #10) and applies it in client-service. T13-6 implements TR-14 in transport-service incl. the enforcement setting (A-316) and the A-318 exclusion rule. T13-7 provides APIs only; hooks are owned by T07-17 and T08-13 (review #27). AC-CC-14 moved to T15-1. New ACs assigned. Grants by T12-0. |
-| R2 | 2026-12-05 | Root R8.2: AC-CC-13 (T13-7) and AC-CC-29 (T13-2) are API/contract level; end-to-end counterparts AC-BK-75 (T08-13), AC-IN-33 (T14-1), AC-FB-35 (T10-7). |
-
 | ID | Name | Scope | Difficulty | Estimated files | Depends on |
 |---|---|---|---|---|---|
 | T13-1 | care-info-core | CC-01, §3.1, §3.2, BR-CC-1, BR-CC-2, A-332 scope for Admin/Case manager/Coordinator, A-333; catalogue entries. AC-CC-01, 02, 03, 06, 16, 17, 23, 26, 31, 33 | 4 | 18 non-test (4 entities, 2 repos, service, validator, controller, 4 DTO, mapper, migration, catalogue entries, event publisher); tests: 8 | T04-2, T04-5 |

@@ -1,11 +1,5 @@
 # 15 Staffing, Ratios, Vehicles & Work Records: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version (root R8). Staffing/work records in outing-service; vehicles in transport-service. |
-| R1 | 2026-12-05 | Root R8.1: T15-2 is the sole owner of the roster credential gate (AC-WS-10, AC-WS-12 moved here). T15-3 provides ratio APIs only; Publish/Start hooks are in T07-17, booking hook in T08-13 (review #27). AC-CC-14 → T15-1; AC-SV-09 → T15-5. New T15-7 (payroll employee ID, A-336) and ACs AC-SV-21..34 assigned. Grants by T12-0. |
-
 | ID | Name | Scope | Difficulty | Estimated files | Depends on |
 |---|---|---|---|---|---|
 | T15-1 | session-ratio-fields | SV-01, §3.1, A-350; catalogue entries; Support worker role definition for T12-0. AC-SV-01, AC-SV-02, AC-CC-14 | 3 | 9 non-test (migration, session fields, ratio value object, calculator, care-facts client, DTO fields, catalogue entries, event payload field, config); tests: 4 | T07-2, T13-7 |

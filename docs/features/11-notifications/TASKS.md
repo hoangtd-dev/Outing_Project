@@ -1,12 +1,5 @@
 # 11 Notifications: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version, per `CLAUDE.md` 11 R2 and root R5.1. Service: notification-service (skeleton), sending via SMTP. Each requirement and AC in exactly one task. |
-| R1 | 2026-12-05 | Tasks-review round 1: real IDs as dependencies (T11-1 → seeded permissions; T11-2 → T03-8, T03-1, T03-3, T03-6, T03-7; T11-3 → T07-2, T07-8; T11-8 → T07-8, T07-11, T07-12). T11-2 also depends on T11-1. Basic Send lock moved to T11-5; T11-7 keeps the rest of NT-06.6. Boundary with 07: T07-10 emits the suggestion (A-166), T11-8 opens the form. |
-| R2 | 2026-12-05 | Root R8.2: **translated to English**. NT-04.3 (extended A-162 reminder) and AC-NT-46 added to T11-3. |
-
 ## General notes
 - Upstream: 03 (user events from T03-8, T03-1, T03-3, T03-6, T03-7; permissions seeded), 07 (T07-2, T07-8 session events; T07-8, T07-11, T07-12 suggestion signals).
 - Provider for 07: T11-3 offers the "session has email" check (T07-13) and the compose form (T07-10).

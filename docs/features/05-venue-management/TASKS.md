@@ -1,14 +1,5 @@
 # 05 Venue Management: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version, per feature 05 `CLAUDE.md` R3. Phase Q9 tasks (T05-7, T05-8) wait for Q9. |
-| R1 | 2026-12-05 | Tasks-review R1: T05-2 venue lookup API and deactivated/reactivated events; T05-6 address-change event; T05-3 uses T07-2's session-by-venue API; T05-5 integration tests only. Partial disagreement: T05-6 does not depend on T09-4 (event + contract test only). |
-| R2 | 2026-12-05 | Root R8: T05-9 venue timezone added. |
-| R3 | 2026-12-05 | Root R8.1: **translated to English**; revision rows in chronological order (review #31); T05-9 extended with the timezone-change warning (AC-VN-45). |
-| R4 | 2026-12-05 | Root R8.2: AC-VN-45 split; T05-9 owns AC-VN-45 (warning + event); AC-VN-46 (route reset) is owned by T09-13. |
-
 ## Tasks
 | ID | Name | Scope | Difficulty | Estimated files | Depends on |
 |---|---|---|---|---|---|

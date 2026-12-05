@@ -1,17 +1,5 @@
 # 08 Bookings & Attendance
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-03 | First version, written as a pair with 07. Sources: original spec §8 (now in the `SYSTEM_REQUIREMENTS.md` appendix), root `CLAUDE.md` R2 (XF-01, XF-03..XF-07, D-1, A-01, A-05..A-07, A-10..A-18, A-23, A-37, A-38, A-43, A-49), the initial master plan. Handled the 3 root reviewer notes: (a) recording check-in/out times when back-filling an overdue session (BK-08.3, A-89) and ACs against wrong-date check-in (AC-BK-27, AC-BK-28); (b) new bookings on an overdue Published session **allowed with a warning** (BK-01.2, A-88); (c) concurrent overbooking ACs (AC-BK-08, AC-BK-19). Proposed A-88..A-97. |
-| R1 | 2026-12-03 | Review round 1 (07-08). B1: editing check-in/out and Absence reason needs `Booking / Attendance`, not Booking/Edit; AC-BK-46. B2: BR-09 and AC-BK-38 apply to cancel only. B3: back-fill mode = "today > session date", regardless of Start date; A-89, AC-BK-27, AC-BK-47. B4: A-94 fixed 24-hour constant (superseded in R4). B5: edge cases 14/15, Q42. K1: A-95 current case manager; AC-BK-50/51. K2: AC-BK-52..56. K4: A-97 withdrawn, became Q43. K5: Q44. K6: root seed note. No disagreements. |
-| R2 | 2026-12-03 | Review round 2. M3: coordinator interim decision for Q44 (stop handling on cancel). M4: BR-02 uses "active booking" (XF-03, A-154), A-65, AC-BK-58. §10 adds A-57, A-65, A-154, A-155. |
-| R3 | 2026-12-03 | Final (APPROVED round 3). AC order fixed. |
-| R-final | 2026-12-03 | Synced with root R5: BR-09, BR-09.1, Q44 per XF-04.2. |
-| R4 | 2026-12-05 | Root R8 (NDIS/AU) addendum: short-notice A-300/A-301, support item copy, warnings, A-311. |
-| R5 | 2026-12-05 | Root R8.1 (review round 1 of R8): **whole file translated to English** and the R4 addendum merged into the normal sections. Superseded text removed: 24-hour short-notice (old BK-06, A-94), AC-BK-16, AC-BK-17, AC-BK-49 withdrawn (IDs not reused), AC-BK-48 rewritten against A-300. §3 adds Cancellation initiator, Applied notice period, Support item number/unit, Absence category; §2 aligned with A-311 (Absence reason, Note, Absence category sensitivity). New BK-09.1 absence category and no-show handling (A-313), BK-12 restrictive practice use recording (A-314), venue timezone (A-306) replaces organisation timezone. New ACs AC-BK-66..AC-BK-74. No disagreements. |
-| R6 | 2026-12-05 | Root R8.2: BK-12 allows recording a restrictive practice use from a Picked up stop before check-in (A-314, Q125); BK-01.5 adds the under-18 client warning (A-368); AC-BK-75 (end-to-end care warnings), AC-BK-76, AC-BK-77. |
-
 ---
 
 ## 1. Purpose & Scope

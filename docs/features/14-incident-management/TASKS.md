@@ -1,12 +1,5 @@
 # 14 Incident Management: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version (root R8). |
-| R1 | 2026-12-05 | Root R8.1: incidents live in **outing-service** (review #29). Scope extended to A-346..A-349 and the new fields; tasks re-cut (T14-3 split into T14-3 and T14-5). AC-TR-72 (entry point from route) assigned to T14-1. New ACs assigned. Grants by T12-0. |
-| R2 | 2026-12-05 | Root R8.2: AC-IN-33 to T14-1; AC-IN-12 (T14-4) is API level. |
-
 | ID | Name | Scope | Difficulty | Estimated files | Depends on |
 |---|---|---|---|---|---|
 | T14-1 | incident-create-submit | IN-01, IN-02, §3 report fields, §4 Draft/Submit, A-315, A-341, A-343, A-348 (report part), view audit via T13-2. AC-IN-01, 02, 03, 10, 11, 16, 17, 18, 19, 20, 28, 29, 33, AC-TR-72 | 4 | 18 non-test (incident entity, party entity, witness entity, 2 repos, service, scope resolver, controller, 4 DTO, mapper, migration, numbering, catalogue entries, notification hook); tests: 9 | T07-2, T09-2, T04-2, T13-2 |

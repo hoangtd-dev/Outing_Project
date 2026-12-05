@@ -1,14 +1,5 @@
 # 07 Events & Sessions: Task breakdown
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version, split from `CLAUDE.md` 07 (R3 final). Service: outing-service (with 08). Every requirement and AC in exactly one task. XF-01, XF-05, XF-07 have their own tasks; route effects (09) split so booking parts can merge first. |
-| R1 | 2026-12-05 | Tasks-review round 1: session events (created/updated, Published, Started, Completed, Cancelled, Deleted) in T07-2, 3, 5, 6, 8, 11, 12; session-by-venue API in T07-2 for T05-3, T06-8; real IDs as dependencies; seed removed from T07-1; T07-12 depends on T07-10; atomic guard owned by T09-8. No disagreements. |
-| R2 | 2026-12-05 | Root R8: T07-15, T07-16, T07-17 added. |
-| R3 | 2026-12-05 | Root R8.1: **translated to English**. T07-17 is the single owner of the Publish/Start/Complete hooks (review #27); T15-3, T13-7, T14-4, T15-6 only provide APIs. ACs AC-EV-58..60 to T07-17, AC-EV-61 to T07-16. T07-13 also checks roster entries (EV-02.2). |
-| R4 | 2026-12-05 | Root R8.2: AC-EV-62 added to T07-17. |
-
 General notes:
 - outing-service holds 07, 08, 10, 14, 15 (staffing/work records). Event/Session permissions are seeded in identity-service (R8 grants by T12-0); 07 tasks only check them.
 - **Session events (provider for 09, 11, 15, 16):** T07-2, T07-3, T07-5, T07-6, T07-8, T07-11, T07-12, each with contract tests.

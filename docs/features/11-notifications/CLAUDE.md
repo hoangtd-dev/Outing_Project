@@ -1,13 +1,5 @@
 # 11 Notifications
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-03 | First version. Sources: original spec §11 (NT-01..NT-07), root R3 (XF-01.3, XF-01.4, XF-02.2, XF-02.5, XF-03, A-03, A-04, A-22, A-33..A-35, A-45..A-47), file 07 R0. Proposed A-130..A-138, Q55..Q57. |
-| R1 | 2026-12-03 | Review round 1: A-168 last content editor; soft delete in every status (A-137, Q56); A-162 split out; suggestion wording aligned with 07 (A-166); Retry rules (A-139, A-164); approval bound to the viewed version (A-165); A-160; A-161; ACs AC-NT-24..43; Q59, Q60. No disagreements. |
-| R2 | 2026-12-03 | Final (APPROVED round 2): Unknown not resent automatically (AC-NT-44); per-attempt history, Sent at = latest Delivered (A-136); Approver seed Email groups View (A-161); time-change suggestion trigger; AC-NT-45; BR-06/Q56 consequence. No disagreements. |
-| R3 | 2026-12-05 | Root R8.2: **whole file translated to English**. A-162 reminder extended to care information, progress notes and incident details (13 BR-CC-3). Proposals already accepted by root (A-33, A-161 seed, Q23, Q55) recorded as references only. Session email time-change trigger now references XF-05.5. No business changes otherwise. |
-
 ---
 
 ## 1. Purpose & Scope

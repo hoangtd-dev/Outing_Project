@@ -1,12 +1,5 @@
 # 15 Staffing, Ratios, Vehicles & Work Records
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-05 | First version (root R8). Owner of XF-11. Captures staff work data for SCHADS-based payroll; no pay calculation (A-357). |
-| R1 | 2026-12-05 | Root R8.1 (review round 1): measurable driver-counting rule (A-317); ratio override by Coordinator or Administrator with reason and Admin notification (A-352 revised); state machines for roster entries and work records (incl. Submitted → Draft return); XF-02 effects on rosters, private vehicles and open work records (A-319); payroll employee ID (A-336); venue state/timezone in work records for export; unsubmitted work records warn at Complete (A-359). New ACs AC-SV-21..AC-SV-34. No disagreements. |
-| R2 | 2026-12-05 | Root R8.2: children flag note references the under-18 client booking warning (A-368, owned by 08 T08-13). |
-
 ---
 
 ## 1. Purpose & Scope

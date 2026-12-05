@@ -1,16 +1,5 @@
 # 10 Feedback
 
-## Revision log
-| Round | Date | Content |
-|---|---|---|
-| R0 | 2026-12-03 | First version. Sources: original spec §10 (FB-01..FB-03), root R3 (D-2, A-15, A-17, A-25, A-32, XF-04.3, XF-07.3, seed), files 07 and 08 R0. Proposed A-120..A-125, Q53, Q54. |
-| R1 | 2026-12-03 | Review round 1 vs root R4.1: deleted clients per XF-03/A-154; A-123 and A-127 split; BR-06, BR-07 (A-128); ACs AC-FB-16..27; FB-01.4. Q58 proposed (merged into Q14). No disagreements. |
-| R2 | 2026-12-03 | Final (APPROVED round 2): A-126 reused for "permission checked at save time"; indicator excludes deleted clients; A-128 split. |
-| R-final | 2026-12-03 | Synced with root R5: Q58 merged into Q14. |
-| R3 | 2026-12-05 | Root R8 addendum: FB-04 progress notes. |
-| R4 | 2026-12-05 | Root R8.1: **whole file translated to English**, addendum merged. Progress-note visibility made consistent with A-312: `Feedback / Feedback / View` **and** `Client / Sensitive data / View` in scope (the earlier "Care information View or" wording removed). Progress notes follow the Edit after Completed rule; Support worker cannot create in v1 (pending Q105); soft delete keeps text for audit. Observation note sensitivity reframed for Australian privacy (Q53). New ACs AC-FB-31..AC-FB-34. No disagreements. |
-| R5 | 2026-12-05 | Root R8.2: AC-FB-35 (progress-note view audit end-to-end). |
-
 ---
 
 ## 1. Purpose & Scope

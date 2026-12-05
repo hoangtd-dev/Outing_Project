@@ -700,7 +700,6 @@ Writing order: **root → 03 → 04 → 05 → 06 → 07 → 08 → (09, 10, 11 
 ### 10.1 Template (`docs/features/<NN>-<slug>/CLAUDE.md`)
 ```
 # <NN> <Feature name>
-## Revision log
 ## 1. Purpose & Scope (In / Out)
 ## 2. Actors & Permissions   (Resource / Feature / Action table, Own/All scope; sensitive fields and who may view them)
 ## 3. Data fields            (Field | Required | Type/Length | Default | Validation | Unique scope | Sensitive?)

@@ -1,0 +1,46 @@
+# --- Secrets / env ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# --- Claude Code local settings ---
+.claude/settings.local.json
+
+# --- Java / Maven ---
+target/
+*.class
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.war
+hs_err_pid*
+replay_pid*
+HELP.md
+
+# --- Node / frontend ---
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Logs / temp ---
+*.log
+logs/
+tmp/
+*.tmp
+
+# --- IDE / OS ---
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+.gradle/

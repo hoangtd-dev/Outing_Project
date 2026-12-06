@@ -1,7 +1,0 @@
-# Profile "test" (test environments and integration tests only): enables SVC-07 probes and a short session (A-206).
-outingco:
-  auth:
-    session-duration: ${SESSION_DURATION:PT2M}
-    jwt:
-      # Test environments only: throw-away signing key when JWT_SIGNING_KEYS is not provided
-      allow-ephemeral-key: true
